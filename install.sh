@@ -9,9 +9,8 @@
 #   SKIP_PLUGIN=1      Skip Millennium + luatools plugin
 #   SKIP_MILLENNIUM=1  Skip Millennium install
 #   SKIP_CLI=1         Skip ~/.local/bin/rewired helper
-#   ENABLE_ARCH_REPOS=1  Chaotic-AUR + ALHP on Arch/CachyOS (default on)
-#   INSTALL_STACK=1      Curated packages from manifest (default on)
-#   STACK_PROFILE=...    core (default) | perf | all
+#   ENABLE_ARCH_REPOS=1  Chaotic-AUR + ALHP (default on Arch)
+#   GAMING_PROFILE=rewired|gaming|tkg  Package stack (default rewired)
 #   STEAM_PATH=...     Override Steam root
 #   GITHUB_TOKEN=...   Private repo / API rate limit
 set -euo pipefail
@@ -71,17 +70,6 @@ install_arch_repos() {
 
 install_system_deps() {
   if [[ "${SKIP_DEPS:-0}" == "1" ]]; then
-    warn "Skipping system deps (SKIP_DEPS=1)."
-    return 0
-  fi
-  if command -v pacman >/dev/null 2>&1 && [[ "${INSTALL_STACK:-1}" == "1" ]]; then
-    local stack_script="$REPO_ROOT/scripts/install-stack-packages.sh"
-    if [[ -f "$stack_script" ]]; then
-      info "Installing curated stack (profile=${STACK_PROFILE:-core})..."
-      STACK_PROFILE="${STACK_PROFILE:-core}" bash "$stack_script"
-      return 0
-    fi
-    curl -fsSL "$FE_RAW/scripts/install-stack-packages.sh" | STACK_PROFILE="${STACK_PROFILE:-core}" bash
     return 0
   fi
   if [[ -f "$REPO_ROOT/scripts/install-deps.sh" ]]; then

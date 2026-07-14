@@ -125,8 +125,8 @@ main() {
 
   echo
   ok "Arch repos ready: Chaotic-AUR + ALHP (x86-64-${level})"
-  info "Curated packages: bash scripts/install-stack-packages.sh  (or rewired stack)"
-  info "Rewired plugin: rewired update-upstream"
+  info "Install curated packages: GAMING_PROFILE=gaming bash scripts/install-gaming-stack.sh"
+  info "Or full install.sh (runs gaming stack by default on Arch)"
 }
 
 main "$@"

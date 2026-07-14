@@ -35,9 +35,9 @@ case "\${1:-}" in
   repos|setup-repos)
     exec sudo bash <(curl -fsSL "\${FE_RAW}/scripts/setup-arch-repos.sh") "\${@:2}"
     ;;
-  stack|packages)
+  gaming|stack)
     shift
-    exec bash <(curl -fsSL "\${FE_RAW}/scripts/install-stack-packages.sh") "\$@"
+    exec bash <(curl -fsSL "\${FE_RAW}/scripts/install-gaming-stack.sh") "\$@"
     ;;
   install)
     exec bash <(curl -fsSL "\${FE_RAW}/install.sh") "\${@:2}"
@@ -52,7 +52,8 @@ Rewired Femboy Edition — ~/.local/bin/rewired
   rewired update       Update plugin (release)
   rewired update-upstream [--all]  Plugin + optional unlock/Millennium
   rewired repos        Enable Chaotic-AUR + ALHP (sudo)
-  rewired stack        Performance packages only (gamemode, proton-tkg, …)
+  rewired gaming       Install curated gaming stack (GAMING_PROFILE=gaming)
+  rewired stack        Same as gaming
   rewired install      Full stack install
 USAGE
     ;;

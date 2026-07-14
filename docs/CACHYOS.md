@@ -1,37 +1,59 @@
 # CachyOS / Arch — Rewired Femboy Edition
 
-## Пакеты — только нужное, без пересборки всего
+## Curated стек (не пустые репы)
 
-По умолчанию `install.sh` ставит **core** (git, curl, steam, python).  
-Уже установленное **пропускается**. Полного `pacman -Syu` нет.
+После Chaotic-AUR + ALHP ставим **конкретные пакеты** из `config/arch-gaming-stack.conf`:
 
-### Perf / TKG (когда сама захочешь)
+| Профиль | Что ставит |
+|---------|------------|
+| `rewired` | git, steam, unlock deps (SLSsteam/ACCELA) |
+| `gaming` | **+ `cachyos-gaming-meta`** (proton-cachyos-slr, wine, mangohud, vulkan…) |
+| `tkg` | **+ `chaotic-aur/proton-tkg`** и др. *-tkg |
 
 ```bash
-rewired stack --list
-STACK_PROFILE=perf rewired stack
+# repos
+rewired repos
+
+# пакеты
+GAMING_PROFILE=rewired bash scripts/install-gaming-stack.sh
+GAMING_PROFILE=gaming  rewired gaming
+GAMING_PROFILE=tkg      GAMING_PROFILE=tkg rewired gaming
 ```
 
-| Пакет | Зачем |
-|-------|--------|
-| `proton-tkg` | Proton с патчами (chaotic бинарник) |
-| `wine-tkg-staging` | Wine для unlock/ACCELA (optional) |
-| `linux-cachyos*` | Cachy kernel / sched (optional, один из) |
+Полный install по умолчанию: repos + **profile gaming**.
 
-Источник: **chaotic-aur → aur → cachy** — без локальной сборки, если есть бинарник.
+Только Rewired без gaming meta: `GAMING_PROFILE=rewired bash install.sh`
 
-Gamemode, mangohud, protonup и прочий QoL **не в manifest** — не трогаем.
+Редактируй списки: [`config/arch-gaming-stack.conf`](../config/arch-gaming-stack.conf)
 
-## Repos (разово)
+### Откуда что тянется
+
+| Источник | Примеры |
+|----------|---------|
+| **CachyOS `[cachyos]`** | `cachyos-gaming-meta`, `proton-cachyos-slr`, `wine-cachyos-opt` |
+| **ALHP** | оптимизированные core/extra/multilib (авто через repos setup) |
+| **Chaotic-AUR** | `proton-tkg`, `proton-ge-custom-bin` (профиль `tkg`) |
+| **AUR** | `AUR_OPTIONAL` в conf — через Shelly, только если добавишь |
+
+UPM — отдельный проект, не здесь.
+
+## Install
 
 ```bash
-rewired repos    # Chaotic-AUR + ALHP
+curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash
 ```
 
-## Rewired + upstream
+## Upstream update
 
 ```bash
-curl -fsSL .../install.sh | bash
+rewired update-upstream --check
 rewired update-upstream --all
+```
+
+## Steam
+
+```bash
 rewired
 ```
+
+Proton: на CachyOS обычно **proton-cachyos-slr**; для tkg — `GAMING_PROFILE=tkg` и в Steam выбери один Proton, не оба.
