@@ -25,8 +25,15 @@ case "\${1:-}" in
   health|doctor|check)
     exec bash <(curl -fsSL "\${FE_RAW}/scripts/health.sh") "\${@:2}"
     ;;
-  update)
+  update|upgrade)
     exec bash <(curl -fsSL "\${FE_RAW}/update.sh") "\${@:2}"
+    ;;
+  update-upstream|upstream)
+    shift
+    exec bash <(curl -fsSL "\${FE_RAW}/scripts/update-upstream.sh") "\$@"
+    ;;
+  repos|setup-repos)
+    exec sudo bash <(curl -fsSL "\${FE_RAW}/scripts/setup-arch-repos.sh") "\${@:2}"
     ;;
   install)
     exec bash <(curl -fsSL "\${FE_RAW}/install.sh") "\${@:2}"
@@ -38,7 +45,9 @@ Rewired Femboy Edition — ~/.local/bin/rewired
   rewired              Launch Steam (SLSsteam + ACCELA)
   rewired launch       Same
   rewired health       Stack health check
-  rewired update       Update plugin
+  rewired update       Update plugin (release)
+  rewired update-upstream [--all]  Plugin + optional unlock/Millennium
+  rewired repos        Enable Chaotic-AUR + ALHP (sudo)
   rewired install      Full stack install
 USAGE
     ;;

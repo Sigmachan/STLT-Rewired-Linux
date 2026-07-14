@@ -65,13 +65,16 @@ Femboy scripts   →  install.sh, deploy.sh, launch-steam.sh, health.sh, rewired
 ## Install на CachyOS (copy-paste)
 
 ```bash
-sudo pacman -S --needed git curl unzip python steam
+# Shelly (CachyOS) или pacman
+shelly install git curl unzip python steam --no-confirm
 curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash
 rewired health
 rewired    # НЕ обычный Steam shortcut
 ```
 
-Подробнее: [`docs/CACHYOS.md`](CACHYOS.md)
+Подробнее: [`docs/CACHYOS.md`](CACHYOS.md) — **Shelly**, Flatpak Steam.
+
+**v0.1.7+:** in-Steam Health → SLSsteam/ACCELA (не Windows OST).
 
 **Flatpak Steam:**
 
@@ -100,7 +103,8 @@ cd STLT-Rewired-Femboy-Edition && bash install.sh
 | `scripts/launch-steam.sh` | ACCELA launcher или patched `steam.sh` |
 | `scripts/health.sh` | Shell health (SLSsteam, ACCELA, LD_AUDIT, Millennium, plugin) |
 | `scripts/lib/common.sh` | Steam paths, SLSsteam/ACCELA detection, config write |
-| `scripts/install-cli.sh` | `~/.local/bin/rewired` |
+| `scripts/setup-arch-repos.sh` | Chaotic-AUR + ALHP (sudo, idempotent) |
+| `scripts/update-upstream.sh` | Plugin/unlock/Millennium from upstream |
 | `backend/update.json` | In-plugin updater URLs → Femboy repo |
 | `backend/health.lua` | **⚠ Windows-biased** (OST/LumaCore) — см. Known gaps |
 | `deploy.ps1` | Windows deploy (если билдить с Windows) |
@@ -141,8 +145,8 @@ pwsh -NoProfile -File scripts/publish_release.ps1 -Version 0.1.7
 
 ## Known gaps (не production)
 
-1. **E2E не тестировали** на CachyOS/Arch — release v0.1.6 имел 0 downloads на момент handoff.
-2. **`backend/health.lua`** — проверяет OpenSteamTool/LumaCore (Windows). In-Steam Health будет врать на Linux. Shell `rewired health` — правильный чек.
+1. **E2E не тестировали** на CachyOS/Arch.
+2. **`backend/health.lua`** — Linux unlock checks добавлены в **v0.1.7**; E2E всё ещё нужен.
 3. **Drift** — Femboy = fork; фичи (e.g. library fix match `865bbba` на STLT-Rewired) могут отставать, пока не sync.
 4. **Third-party stack** — [enter-the-wired](https://github.com/ciscosweater/enter-the-wired), Headcrab/SLSsteam, ACCELA — вне нашего контроля.
 5. **Нет CI** — нет автоматического smoke на Linux.
@@ -163,11 +167,16 @@ pwsh -NoProfile -File scripts/publish_release.ps1 -Version 0.1.7
 
 ---
 
+| `scripts/install-cli.sh` | `~/.local/bin/rewired` |
+
+**UPM** — отдельный проект (Distendo), **не** часть Femboy Edition.
+
 ## Next work (priority)
 
 1. **Прогнать E2E на CachyOS** — зафиксировать баги.
-2. **Linux branch в `health.lua`** — SLSsteam/ACCELA/LD_AUDIT вместо OST checks.
-3. **Sync** library fix match + последние коммиты STLT-Rewired → Femboy.
+2. ~~Linux branch в `health.lua`~~ — v0.1.7+
+3. **`rewired update-upstream --all`** после возврата на CachyOS
+4. Sync library fix match с STLT-Rewired → Femboy
 4. **Optional:** port depot-download handoff to ACCELA `run.sh` (old STLT 10.1 flow).
 5. **Optional:** AUR package `stlt-rewired-femboy`.
 6. **Optional:** CI smoke — `bash scripts/health.sh` dry-run in container (limited value without Steam).

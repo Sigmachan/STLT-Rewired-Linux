@@ -1,71 +1,56 @@
 # CachyOS / Arch — Rewired Femboy Edition
 
-Copy-paste на свежей **CachyOS April 2026+** (Shelly) или любом Arch.
+## Оптимизация (Chaotic-AUR + ALHP)
 
-## 0. Пакетный менеджер: Shelly
-
-CachyOS по умолчанию ставит **Shelly** (Rust/libalpm) вместо Octopi. CLI:
+Prebuilt репозитории — **без** UPM и без лишних локальных сборок (кроме одноразового alhp-keyring через Shelly, если нет в кэше):
 
 ```bash
-shelly sync
-shelly install git curl unzip python steam --no-confirm
+sudo bash scripts/setup-arch-repos.sh
+# или
+rewired repos
 ```
 
-Наш installer сам выберет Shelly → pacman → apt → dnf:
+- **Chaotic-AUR** — бинарные пакеты с AUR (proton-tkg, kernel-tkg и т.д. ставишь сам, когда нужно)
+- **ALHP** — `-O3`/LTO core/extra/multilib под твой `x86-64-v2/v3/v4` (авто по CPU / makepkg.conf)
+
+Системные пакеты отдельно:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/install-deps.sh | bash
+shelly upgrade --no-confirm
 ```
 
-Классический pacman тоже ок:
+## Обновление Rewired с upstream
 
 ```bash
-sudo pacman -S --needed git curl unzip python steam
+rewired update-upstream --check    # что отстаёт
+rewired update-upstream            # только plugin (GitHub release)
+rewired update-upstream --all      # plugin + enter-the-wired + Millennium
 ```
 
-## 1. Полная установка (unlock + Millennium + плагин)
+| Команда | Что тянет |
+|---------|-----------|
+| `rewired update` | Plugin zip / deploy |
+| `rewired update-upstream` | Plugin + статус SLSsteam/ACCELA/Millennium |
+| `rewired update-upstream --unlock` | + enter-the-wired |
+| `rewired update-upstream --millennium` | + steambrew Millennium |
+| `rewired update-upstream --all` | Всё выше |
+
+UPM — **отдельный проект**, в Femboy Edition не встроен.
+
+## Быстрый install
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash
 ```
 
-Без системных deps (если уже стоят): `SKIP_DEPS=1 bash install.sh`
+По умолчанию на Arch/CachyOS: deps → **Chaotic-AUR + ALHP** → unlock → plugin.
 
-## 2. CLI
+Отключить repos: `ENABLE_ARCH_REPOS=0 bash install.sh`
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/install-cli.sh | bash
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
-```
-
-## 3. Запуск Steam
-
-**Не** через обычную иконку Steam — только:
+## Запуск Steam
 
 ```bash
 rewired
-```
-
-Или ярлык **Steam (Rewired)** в меню.
-
-## 4. Проверка
-
-```bash
-rewired health          # shell
-```
-
-В Steam: Health Scan → **System setup** теперь показывает SLSsteam/ACCELA (не OST).
-
-## 5. Первый раз в Steam
-
-1. Millennium → Plugins → **luatools (Rewired Femboy Edition)** — ON  
-2. Rewired UI → Setup — ManifestHub / Ryuu  
-3. Add game по AppID  
-
-## 6. Обновление
-
-```bash
-rewired update
 ```
 
 ## Flatpak Steam
@@ -73,15 +58,4 @@ rewired update
 ```bash
 export STEAM_PATH="$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam"
 bash install.sh
-rewired launch
 ```
-
-## Troubleshooting
-
-| Проблема | Решение |
-|----------|---------|
-| Unlock не работает | Только `rewired` / ACCELA, не plain Steam |
-| Health в Steam ругался на OST | Обновись до v0.1.7+ |
-| Shelly не находит steam | Установи Steam через Shelly GUI или `shelly install steam` |
-
-Ссылки: [Shelly on GitHub](https://github.com/Seafoam-Labs/Shelly-ALPM) · [CachyOS post-install](https://wiki.cachyos.org/configuration/post_install_setup/)
