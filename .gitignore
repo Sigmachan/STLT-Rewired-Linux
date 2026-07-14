@@ -1,4 +1,130 @@
-.DS_Store
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+!.millennium/
+!.millennium/Dist/
+!.millennium/Dist/**
+downloads/
+eggs/
+.eggs/
+lib/
+!scripts/lib/
+!scripts/lib/**
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.manifest
+*.spec
+
+# Virtual Environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# IDE / Editor
+.vscode/
+.idea/
 *.swp
 *.swo
 *~
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+.claude/
+.gemini/
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+NUL
+
+# Runtime / Generated Files (Backend)
+backend/temp_dl/
+backend/appidlogs.txt
+backend/loadedappids.txt
+
+
+# Build Artifacts
+*.zip
+build.sh
+build.ps1
+BUILD.md
+
+# Logs
+*.log
+logs/
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+*.cache
+.tmp_*.json
+backend/data/*.sample
+
+# Tools / Scripts
+/tools/
+
+# local dev tooling (not shipped)
+.dev/
+
+# oh-my-claudecode tooling scratch
+.omc/
+
+# Gemini CLI / agent scratch
+.gjc/
+
+# Local AI / agent tooling (Cursor rules, skills, hooks, MCP — never commit)
+.cursor/
+
+# Agent memory + LLM context (local-only)
+AGENTS.md
+llms.txt
+
+# local personal secrets (Ryuu session, hubcap key) — never commit
+backend/data/secrets.local.json
+backend/data/*.cookies.txt
+backend/data/cookies*.txt
+
+# local AI scratch (user-specific)
+public/for my ai/
+
+# SWACloud portable binary (private / not shipped)
+public/swacloud/
+
+# local release zips (build with scripts/build_release.ps1 and manager/scripts/publish-manager.ps1)
+# (covered by releases/ above; keep explicit zip rule for safety)
+releases/*.zip
+
+# Private reverse-engineering / gen2 reference (local ilspycmd output)
+docs/gen2/decompiled/
+docs/gen2/swacloud/
+docs/gen2/LuaTools.types.txt
+docs/gen2/*.types.txt
+
+# Local release build output (zips + checksum sidecars)
+releases/

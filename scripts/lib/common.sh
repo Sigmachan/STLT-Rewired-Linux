@@ -3,7 +3,8 @@
 set -euo pipefail
 
 REWIRED_OWNER="${REWIRED_OWNER:-Sigmachan}"
-PLUGIN_REPO="${PLUGIN_REPO:-STLT-Rewired}"
+PLUGIN_REPO="${PLUGIN_REPO:-STLT-Rewired-Femboy-Edition}"
+PLUGIN_ASSET="${PLUGIN_ASSET:-STLT-Rewired-Femboy.zip}"
 PLUGIN_INSTALL_URL="${PLUGIN_INSTALL_URL:-https://raw.githubusercontent.com/${REWIRED_OWNER}/${PLUGIN_REPO}/main/scripts/install.sh}"
 ENTER_THE_WIRED_URL="${ENTER_THE_WIRED_URL:-https://raw.githubusercontent.com/ciscosweater/enter-the-wired/main/enter-the-wired}"
 CONFIG_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/Rewired"

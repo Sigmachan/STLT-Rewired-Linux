@@ -55,13 +55,51 @@ install_plugin_stack() {
     warn "Skipping plugin stack (SKIP_PLUGIN=1)."
     return 0
   fi
-  need_cmd curl
+
   need_cmd bash
-  info "Installing Millennium + Rewired plugin from ${PLUGIN_REPO}..."
-  export REWIRED_OWNER PLUGIN_REPO
-  export SKIP_MILLENNIUM="${SKIP_MILLENNIUM:-0}"
-  export INSTALL_OST_HINT=0
   export STEAM_PATH="${STEAM_PATH:-}"
+  export SKIP_MILLENNIUM="${SKIP_MILLENNIUM:-0}"
+
+  if [[ -f "$REPO_ROOT/scripts/deploy.sh" && -d "$REPO_ROOT/backend" ]]; then
+    info "Deploying Rewired from local checkout..."
+    bash "$REPO_ROOT/scripts/deploy.sh"
+    if [[ "$SKIP_MILLENNIUM" != "1" ]]; then
+      local steam
+      steam="$(detect_steam_root)" || true
+      if [[ -n "$steam" ]] && ! millennium_installed "$steam"; then
+        need_cmd curl
+        info "Installing Millennium via steambrew.app..."
+        curl -fsSL "https://steambrew.app/install.sh" | bash
+      fi
+    fi
+    ok "Plugin stack step finished (local deploy)."
+    return 0
+  fi
+
+  local work=""
+  if command -v git >/dev/null 2>&1; then
+    need_cmd git
+    work="$(mktemp -d)"
+    info "Cloning ${FE_REPO} (shallow) for plugin deploy..."
+    git clone --depth 1 --branch "$FE_BRANCH" "https://github.com/${FE_REPO}.git" "$work/repo"
+    bash "$work/repo/scripts/deploy.sh"
+    if [[ "$SKIP_MILLENNIUM" != "1" ]]; then
+      local steam
+      steam="$(detect_steam_root)" || true
+      if [[ -n "$steam" ]] && ! millennium_installed "$steam"; then
+        need_cmd curl
+        curl -fsSL "https://steambrew.app/install.sh" | bash
+      fi
+    fi
+    rm -rf "$work"
+    ok "Plugin stack step finished (git clone deploy)."
+    return 0
+  fi
+
+  need_cmd curl
+  info "Installing Millennium + Rewired plugin from release zip..."
+  export REWIRED_OWNER="${FE_REPO%%/*}" REWIRED_REPO="${FE_REPO##*/}" PLUGIN_ASSET
+  export INSTALL_OST_HINT=0
   curl -fsSL "$PLUGIN_INSTALL_URL" | bash
   ok "Plugin stack step finished."
 }

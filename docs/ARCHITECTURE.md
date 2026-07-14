@@ -2,20 +2,22 @@
 
 ## Three layers (same as ecosystem)
 
+This repo ships **all three** on Linux — not just an installer wrapper.
+
 ```mermaid
 flowchart TB
   subgraph unlock["1. Unlock"]
     SLS[SLSsteam / Headcrab LD_AUDIT]
     ACC[ACCELA depot keys]
   end
-  subgraph host["2. Host"]
+  subgraph host["2. Host — in this repo"]
     M[Millennium]
-    P[luatools plugin — STLT-Rewired]
+    P[backend/ + public/ + .millennium/]
   end
   subgraph ui["3. In-Steam UI"]
-    JS[luatools.js — Add / Manage / Settings]
+    JS[luatools.js]
   end
-  FE[Femboy Edition install.sh] --> unlock
+  FE[install.sh] --> unlock
   FE --> host
   M --> P --> JS
   ACC --> SLS
@@ -30,21 +32,23 @@ flowchart TB
 | SLSsteam `LD_AUDIT` | OpenSteamTool DLLs |
 | ACCELA `run.sh` | — (Manager optional, private) |
 | `scripts/launch-steam.sh` | Launch Steam via Rewired.exe (legacy) |
-| Millennium + plugin | Same |
+| Full plugin tree in-repo | Full plugin tree in-repo |
 
 ## Install order
 
 1. **enter-the-wired** — dependencies, ACCELA, Headcrab/SLSsteam, `steam.sh` patch
-2. **STLT-Rewired `install.sh`** — Millennium (steambrew) if missing, deploy `luatools` plugin zip
-3. **Config** — `~/.local/share/Rewired/rewired.json` with Linux paths
-4. **Launch** — always via ACCELA launcher or patched `steam.sh`
+2. **`scripts/deploy.sh`** — copy `backend/`, `public/`, `.millennium/`, `plugin.json` into Steam
+3. **Millennium** — steambrew installer if missing
+4. **Config** — `~/.local/share/Rewired/rewired.json`
+5. **Launch** — always via ACCELA launcher or patched `steam.sh`
 
 ## Explicit non-goals (v0)
 
 - No closed ACCELA binaries repackaged in this repo
 - No Python HTTP bridge (dropped in Rewired; native Lua IPC only)
 - No Proton/compat tooling in the installer
-- Plugin source is **not** duplicated — pulled from GitHub releases of `STLT-Rewired`
+- Plugin source lives **in this repo** (not pulled from STLT-Rewired releases during git-clone install)
+- Release zip: `STLT-Rewired-Femboy.zip` for curl-only installs without git
 
 ## Future (optional)
 
