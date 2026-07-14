@@ -64,6 +64,8 @@ bash scripts/build_release.sh
 
 ## Docs
 
+- `docs/HANDOFF.md` — **handoff** (status, gaps, sync, agent notes)
+- `docs/CACHYOS.md` — CachyOS/Arch quickstart
 - `docs/ARCHITECTURE.md` — stack mapping
 - `docs/INSTALL.md` — install URLs and options
 - `docs/REFERENCES.md` — upstream Linux ecosystem
