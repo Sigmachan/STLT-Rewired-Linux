@@ -1,34 +1,11 @@
-# Rewired Femboy — curated stack (sources tried left → right).
-# Tags: core | gaming | tkg | aur-tools
-# optional: 0 = recommended, 1 = skip if unavailable
+# Rewired Femboy — performance-only (AUR → chaotic → cachy → extra).
+# optional: 1 = skip quietly if unavailable
 #
-# AUR first where listed — Shelly/paru/yay; chaotic = prebuilt binary fallback.
-# cachy = CachyOS repo; extra = official Arch.
+# Не утилиты и не «удобняшки» — только то, что реально бьёт по FPS/latency.
 
-git	extra,cachy	0	core
-curl	extra,cachy	0	core
-unzip	extra,cachy	0	core
-python	extra,cachy	0	core
-steam	native,cachy,extra	0	core
-
-# Gaming / Steam quality-of-life
-gamemode	extra,cachy	0	gaming
-mangohud	extra,aur	0	gaming
-vulkan-tools	extra,cachy	0	gaming
-lib32-vulkan-icd-loader	extra,cachy	0	gaming
-lib32-mesa	extra,cachy	1	gaming
-
-# AUR-first tooling (useful for manifests, fixes, tinkering)
-protonup-qt	aur,chaotic	1	aur-tools
-downgrade	aur	1	aur-tools
-steamtinkerlaunch	aur	1	aur-tools
-
-# *-tkg stack (binary from chaotic when AUR would compile)
-proton-tkg	aur,chaotic	0	tkg
-wine-tkg-staging	aur,chaotic	1	tkg
-linux-cachyos	cachy,extra	1	tkg
-linux-cachyos-lts	cachy,extra	1	tkg
-
-# Chaotic highlights (no local compile)
-proton-ge-custom-bin	chaotic,aur	1	tkg
-obs-vkcapture	chaotic,aur	1	gaming
+gamemode	extra,cachy	0	perf
+lib32-vulkan-icd-loader	extra,cachy	0	perf
+lib32-mesa	extra,cachy	0	perf
+proton-tkg	aur,chaotic	0	perf
+linux-cachyos	cachy,extra	1	perf
+linux-cachyos-lts	cachy,extra	1	perf

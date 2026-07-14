@@ -52,8 +52,7 @@ Rewired Femboy Edition — ~/.local/bin/rewired
   rewired update       Update plugin (release)
   rewired update-upstream [--all]  Plugin + optional unlock/Millennium
   rewired repos        Enable Chaotic-AUR + ALHP (sudo)
-  rewired stack        Curated AUR/chaotic/cachy packages
-  rewired stack --list Show manifest for profile
+  rewired stack        Performance packages only (gamemode, proton-tkg, …)
   rewired install      Full stack install
 USAGE
     ;;

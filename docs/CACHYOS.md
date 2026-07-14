@@ -1,46 +1,36 @@
 # CachyOS / Arch — Rewired Femboy Edition
 
-## Curated stack (AUR → chaotic → cachy)
+## Performance-only stack
 
-Не просто «включить репы» — **manifest** с полезным софтом для Steam/Rewired.
+**6 пакетов**, только perf — без mangohud/protonup/STL:
 
-Приоритет: **AUR** (Shelly) → **chaotic-aur** (бинарник) → **cachy** → **extra**.
+| Пакет | Эффект |
+|-------|--------|
+| gamemode | CPU boost в играх |
+| lib32-vulkan + lib32-mesa | 32-bit GPU path |
+| proton-tkg | TKG Proton |
+| linux-cachyos (opt) | Cachy kernel, если ещё нет |
 
 ```bash
 rewired stack --list
-rewired stack                          # profile gaming (default)
-STACK_PROFILE=tkg rewired stack        # + proton-tkg, optional cachy kernel
-STACK_PROFILE=full rewired stack       # + aur-tools (protonup-qt, STL, …)
+rewired stack
+SKIP_STACK=1 bash install.sh    # Rewired без perf-пакетов
 ```
 
-Manifest: `scripts/packages/rewired-stack.tsv` — правь под себя (AMD/NVIDIA lib32).
-
-| Profile | Пакеты |
-|---------|--------|
-| `core` | git, curl, steam, python |
-| `gaming` | + gamemode, mangohud, vulkan |
-| `tkg` | + proton-tkg, wine-tkg (chaotic fallback) |
-| `full` | + protonup-qt, steamtinkerlaunch, … |
+Manifest: `scripts/packages/rewired-stack.tsv`
 
 ## Repos (разово)
 
 ```bash
-rewired repos    # Chaotic-AUR + ALHP
+rewired repos    # Chaotic-AUR + ALHP — оптимизированные бинарники из реп
 ```
 
-## Full Rewired install
+## Install + upstream
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash
-# STACK_PROFILE=tkg SKIP_STACK=1  — overrides
-```
-
-## Upstream (plugin / unlock)
-
-```bash
-rewired update-upstream --check
+curl -fsSL .../install.sh | bash
 rewired update-upstream --all
 rewired
 ```
 
-UPM — отдельный проект, сюда не входит.
+Rewired deps (git, steam, python) ставятся отдельно — не в perf-manifest.

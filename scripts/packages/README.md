@@ -1,42 +1,22 @@
-# Curated package stack — Rewired Femboy Edition
+# Performance stack — Rewired Femboy
 
-Приоритет источников **слева направо** в `rewired-stack.tsv`:
+Только пакеты с **реальным** влиянием на производительность в играх/Steam.
 
-1. **aur** — Shelly / paru / yay (AUR в первую очередь)
-2. **chaotic** — `chaotic-aur/pkg` (бинарник, без локальной сборки)
-3. **cachy** — репозиторий CachyOS
-4. **extra** — официальный Arch
+| Пакет | Зачем |
+|-------|--------|
+| `gamemode` | CPU governor / приоритет процесса в игре |
+| `lib32-vulkan-icd-loader` + `lib32-mesa` | 32-bit Vulkan/OpenGL path (Proton/Steam) |
+| `proton-tkg` | TKG Proton — часто быстрее stock |
+| `linux-cachyos` / `-lts` | Cachy kernel (optional, если ещё не стоит) |
 
-## Профили
+**Не ставим:** mangohud, protonup, STL, obs, vulkan-tools — это не perf.
 
-| Profile | Что ставит |
-|---------|------------|
-| `core` | git, curl, steam, python — минимум для Rewired |
-| `gaming` | core + gamemode, mangohud, vulkan (default) |
-| `tkg` | gaming + proton-tkg (+ опционально linux-cachyos) |
-| `full` | всё из manifest, включая aur-tools |
+Rewired deps (`git`, `steam`, …) — отдельно через `install-deps.sh`.
 
 ```bash
-bash scripts/install-stack-packages.sh --list
-STACK_PROFILE=tkg bash scripts/install-stack-packages.sh
-STACK_PROFILE=full bash scripts/install-stack-packages.sh --dry-run
+rewired stack              # default: perf-only manifest
+rewired stack --list
+SKIP_STACK=1 bash install.sh   # без perf-пакетов
 ```
 
-## Добавить пакет
-
-Строка в `rewired-stack.tsv`:
-
-```
-pkgname	aur,chaotic,cachy	0|1	tag
-```
-
-- `0` = желательно поставить
-- `1` = optional (пропустить если нет)
-
-## Не сюда
-
-- UPM — отдельный проект
-- Случайные AUR без пользы для Steam/Rewired
-- `base-devel` — только если Shelly сам тянет для AUR build
-
-Редактируй manifest под свой железо (AMD/NVIDIA lib32 drivers).
+Редактируй `rewired-stack.tsv` если нужен только kernel или только proton.

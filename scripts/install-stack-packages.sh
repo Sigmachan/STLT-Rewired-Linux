@@ -12,7 +12,7 @@ source "$SCRIPT_DIR/lib/bootstrap.sh"
 _fe_bootstrap_common "$SCRIPT_DIR"
 
 MANIFEST="${MANIFEST:-$SCRIPT_DIR/packages/rewired-stack.tsv}"
-STACK_PROFILE="${STACK_PROFILE:-gaming}"
+STACK_PROFILE="${STACK_PROFILE:-perf}"
 LIST_ONLY=0
 DRY_RUN=0
 
@@ -23,16 +23,14 @@ while [[ $# -gt 0 ]]; do
     --profile) STACK_PROFILE="${2:-gaming}"; shift 2 ;;
     -h|--help)
       cat <<'EOF'
-Curated Rewired stack packages (AUR first, then chaotic/cachy/extra).
+Performance-only packages (AUR → chaotic → cachy → extra).
 
-Profiles:
-  core     — git curl steam python only
-  gaming   — core + gamemode mangohud vulkan (default)
-  tkg      — gaming + proton-tkg + optional cachy kernel
-  full     — gaming + tkg + aur-tools + optional extras
-
+  bash scripts/install-stack-packages.sh
   bash scripts/install-stack-packages.sh --list
-  STACK_PROFILE=tkg bash scripts/install-stack-packages.sh
+  bash scripts/install-stack-packages.sh --dry-run
+
+Manifest: scripts/packages/rewired-stack.tsv (edit to taste)
+Skip during full install: SKIP_STACK=1
 EOF
       exit 0
       ;;
@@ -42,13 +40,7 @@ done
 
 profile_matches() {
   local tag="$1"
-  case "$STACK_PROFILE" in
-    core)   [[ "$tag" == "core" ]] ;;
-    gaming) [[ "$tag" == "core" || "$tag" == "gaming" ]] ;;
-    tkg)    [[ "$tag" == "core" || "$tag" == "gaming" || "$tag" == "tkg" ]] ;;
-    full)   true ;;
-    *) die "Unknown STACK_PROFILE: $STACK_PROFILE (core|gaming|tkg|full)" ;;
-  esac
+  [[ "$tag" == "${STACK_PROFILE:-perf}" ]]
 }
 
 _pkg_installed() {
@@ -161,7 +153,7 @@ main() {
     exit 0
   fi
 
-  info "Rewired stack install · profile=$STACK_PROFILE · AUR → chaotic → cachy → extra"
+  info "Performance stack · AUR → chaotic → cachy → extra"
   info "Distro: $(detect_distro_id)"
 
   if command -v shelly >/dev/null 2>&1; then
@@ -179,7 +171,7 @@ main() {
 
   echo
   if [[ "$failed" -eq 0 ]]; then
-    ok "Stack profile '$STACK_PROFILE' complete."
+    ok "Performance stack installed."
   else
     warn "$failed required package(s) missing — see warnings above."
   fi
