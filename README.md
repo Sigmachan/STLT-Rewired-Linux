@@ -54,7 +54,9 @@ bash scripts/build_release.sh
 # Windows: pwsh -NoProfile -File scripts/build_release.ps1
 ```
 
-## Requirements
+## CachyOS / Arch
+
+**Copy-paste guide:** [`docs/CACHYOS.md`](docs/CACHYOS.md)
 
 - Steam (native Linux client)
 - Millennium 3.x (installed by `install.sh` via steambrew if missing)

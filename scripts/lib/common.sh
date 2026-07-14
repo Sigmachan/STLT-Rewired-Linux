@@ -6,6 +6,9 @@ REWIRED_OWNER="${REWIRED_OWNER:-Sigmachan}"
 PLUGIN_REPO="${PLUGIN_REPO:-STLT-Rewired-Femboy-Edition}"
 PLUGIN_ASSET="${PLUGIN_ASSET:-STLT-Rewired-Femboy.zip}"
 PLUGIN_INSTALL_URL="${PLUGIN_INSTALL_URL:-https://raw.githubusercontent.com/${REWIRED_OWNER}/${PLUGIN_REPO}/main/scripts/install.sh}"
+FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Femboy-Edition}"
+FE_BRANCH="${FE_BRANCH:-main}"
+FE_RAW="https://raw.githubusercontent.com/${FE_REPO}/${FE_BRANCH}"
 ENTER_THE_WIRED_URL="${ENTER_THE_WIRED_URL:-https://raw.githubusercontent.com/ciscosweater/enter-the-wired/main/enter-the-wired}"
 CONFIG_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/Rewired"
 CONFIG_FILE="${CONFIG_DIR}/rewired.json"
@@ -50,13 +53,51 @@ detect_steam_root() {
     return 0
   fi
   local p
-  for p in "$HOME/.steam/root" "$HOME/.steam/steam" "$HOME/.local/share/Steam"; do
+  for p in \
+    "$HOME/.steam/root" \
+    "$HOME/.steam/steam" \
+    "$HOME/.local/share/Steam" \
+    "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam"; do
     if [[ -d "$p" && -f "$p/steam.sh" ]]; then
       echo "$p"
       return 0
     fi
   done
   return 1
+}
+
+install_millennium_if_needed() {
+  local steam="$1"
+  if [[ "${SKIP_MILLENNIUM:-0}" == "1" ]]; then
+    warn "Skipping Millennium (SKIP_MILLENNIUM=1)."
+    return 0
+  fi
+  if millennium_installed "$steam"; then
+    info "Millennium already installed."
+    return 0
+  fi
+  need_cmd curl
+  info "Installing Millennium via steambrew.app..."
+  curl -fsSL "https://steambrew.app/install.sh" | bash
+}
+
+_git_clone_repo() {
+  local dest="$1"
+  local url="https://github.com/${FE_REPO}.git"
+  if [[ -n "${GITHUB_TOKEN:-}" ]]; then
+    url="https://x-access-token:${GITHUB_TOKEN}@github.com/${FE_REPO}.git"
+  elif [[ -n "${GH_TOKEN:-}" ]]; then
+    url="https://x-access-token:${GH_TOKEN}@github.com/${FE_REPO}.git"
+  fi
+  git clone --depth 1 --branch "${FE_BRANCH:-main}" "$url" "$dest"
+}
+
+_curl_auth_args() {
+  if [[ -n "${GITHUB_TOKEN:-}" ]]; then
+    printf '%s' "-H" "Authorization: Bearer ${GITHUB_TOKEN}"
+  elif [[ -n "${GH_TOKEN:-}" ]]; then
+    printf '%s' "-H" "Authorization: Bearer ${GH_TOKEN}"
+  fi
 }
 
 _sls_candidates() {

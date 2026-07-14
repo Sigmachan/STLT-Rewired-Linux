@@ -5,28 +5,35 @@
 #   curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash
 #
 # Env:
-#   SKIP_UNLOCK=1      Skip enter-the-wired (unlock stack only)
+#   SKIP_UNLOCK=1      Skip enter-the-wired
 #   SKIP_PLUGIN=1      Skip Millennium + luatools plugin
-#   SKIP_MILLENNIUM=1  Passed to plugin installer
+#   SKIP_MILLENNIUM=1  Skip Millennium install
+#   SKIP_CLI=1         Skip ~/.local/bin/rewired helper
 #   STEAM_PATH=...     Override Steam root
-#   GITHUB_TOKEN=...   Higher GitHub API rate limit for plugin zip
+#   GITHUB_TOKEN=...   Private repo / API rate limit
 set -euo pipefail
 
-FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Femboy-Edition}"
-FE_BRANCH="${FE_BRANCH:-main}"
-FE_RAW="https://raw.githubusercontent.com/${FE_REPO}/${FE_BRANCH}"
+_fe_via_pipe() {
+  [[ -z "${BASH_SOURCE:-}" || ${#BASH_SOURCE[@]} -eq 0 || "${BASH_SOURCE[0]:-}" == "-" ]]
+}
 
-if [[ -n "${BASH_SOURCE[0]:-}" && -f "${BASH_SOURCE[0]}" ]]; then
-  REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-  # shellcheck source=scripts/lib/common.sh
-  source "$REPO_ROOT/scripts/lib/common.sh"
-else
+if _fe_via_pipe; then
+  FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Femboy-Edition}"
+  FE_BRANCH="${FE_BRANCH:-main}"
+  FE_RAW="https://raw.githubusercontent.com/${FE_REPO}/${FE_BRANCH}"
   WORK_DIR="$(mktemp -d)"
   trap 'rm -rf "$WORK_DIR"' EXIT
-  curl -fsSL "$FE_RAW/scripts/lib/common.sh" -o "$WORK_DIR/common.sh"
+  auth=()
+  if [[ -n "${GITHUB_TOKEN:-}" ]]; then auth=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
+  elif [[ -n "${GH_TOKEN:-}" ]]; then auth=(-H "Authorization: Bearer ${GH_TOKEN}"); fi
+  curl -fsSL "${auth[@]}" "$FE_RAW/scripts/lib/common.sh" -o "$WORK_DIR/common.sh"
   # shellcheck source=/dev/null
   source "$WORK_DIR/common.sh"
   REPO_ROOT="$WORK_DIR"
+else
+  REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  # shellcheck source=scripts/lib/common.sh
+  source "$REPO_ROOT/scripts/lib/common.sh"
 fi
 
 banner() {
@@ -50,47 +57,36 @@ install_unlock_stack() {
   ok "Unlock stack step finished."
 }
 
+deploy_plugin_from_dir() {
+  local repo_dir="$1"
+  local steam
+  steam="$(detect_steam_root)" || die "Steam not found. Install Steam or set STEAM_PATH."
+  install_millennium_if_needed "$steam"
+  bash "$repo_dir/scripts/deploy.sh"
+}
+
 install_plugin_stack() {
   if [[ "${SKIP_PLUGIN:-0}" == "1" ]]; then
     warn "Skipping plugin stack (SKIP_PLUGIN=1)."
     return 0
   fi
-
   need_cmd bash
   export STEAM_PATH="${STEAM_PATH:-}"
-  export SKIP_MILLENNIUM="${SKIP_MILLENNIUM:-0}"
 
   if [[ -f "$REPO_ROOT/scripts/deploy.sh" && -d "$REPO_ROOT/backend" ]]; then
     info "Deploying Rewired from local checkout..."
-    bash "$REPO_ROOT/scripts/deploy.sh"
-    if [[ "$SKIP_MILLENNIUM" != "1" ]]; then
-      local steam
-      steam="$(detect_steam_root)" || true
-      if [[ -n "$steam" ]] && ! millennium_installed "$steam"; then
-        need_cmd curl
-        info "Installing Millennium via steambrew.app..."
-        curl -fsSL "https://steambrew.app/install.sh" | bash
-      fi
-    fi
+    deploy_plugin_from_dir "$REPO_ROOT"
     ok "Plugin stack step finished (local deploy)."
     return 0
   fi
 
-  local work=""
   if command -v git >/dev/null 2>&1; then
     need_cmd git
+    local work
     work="$(mktemp -d)"
     info "Cloning ${FE_REPO} (shallow) for plugin deploy..."
-    git clone --depth 1 --branch "$FE_BRANCH" "https://github.com/${FE_REPO}.git" "$work/repo"
-    bash "$work/repo/scripts/deploy.sh"
-    if [[ "$SKIP_MILLENNIUM" != "1" ]]; then
-      local steam
-      steam="$(detect_steam_root)" || true
-      if [[ -n "$steam" ]] && ! millennium_installed "$steam"; then
-        need_cmd curl
-        curl -fsSL "https://steambrew.app/install.sh" | bash
-      fi
-    fi
+    _git_clone_repo "$work/repo"
+    deploy_plugin_from_dir "$work/repo"
     rm -rf "$work"
     ok "Plugin stack step finished (git clone deploy)."
     return 0
@@ -99,9 +95,9 @@ install_plugin_stack() {
   need_cmd curl
   info "Installing Millennium + Rewired plugin from release zip..."
   export REWIRED_OWNER="${FE_REPO%%/*}" REWIRED_REPO="${FE_REPO##*/}" PLUGIN_ASSET
-  export INSTALL_OST_HINT=0
+  export INSTALL_OST_HINT=0 SKIP_MILLENNIUM="${SKIP_MILLENNIUM:-0}"
   curl -fsSL "$PLUGIN_INSTALL_URL" | bash
-  ok "Plugin stack step finished."
+  ok "Plugin stack step finished (release zip)."
 }
 
 install_desktop_entry() {
@@ -115,13 +111,24 @@ install_desktop_entry() {
 Type=Application
 Name=Steam (Rewired)
 Comment=Launch Steam with SLSsteam/ACCELA + Millennium luatools
-Exec=bash -lc 'curl -fsSL ${FE_RAW}/scripts/launch-steam.sh | bash'
+Exec=${HOME}/.local/bin/rewired launch
 Icon=steam
 Terminal=false
 Categories=Game;
 StartupNotify=true
 EOF
   ok "Desktop entry -> $apps_dir/rewired-femboy-steam.desktop"
+}
+
+install_cli_helper() {
+  if [[ "${SKIP_CLI:-0}" == "1" ]]; then
+    return 0
+  fi
+  if [[ -f "$REPO_ROOT/scripts/install-cli.sh" ]]; then
+    bash "$REPO_ROOT/scripts/install-cli.sh"
+    return 0
+  fi
+  curl -fsSL "$FE_RAW/scripts/install-cli.sh" | bash
 }
 
 main() {
@@ -135,13 +142,15 @@ main() {
 
   steam="$(detect_steam_root)" || die "Steam not found after install. Set STEAM_PATH and re-run."
   write_rewired_config "$steam"
+  install_cli_helper
   install_desktop_entry
 
   echo
   ok "Femboy Edition install complete."
-  info "Run health check: bash scripts/health.sh (or curl .../scripts/health.sh | bash)"
-  info "Launch Steam:     bash scripts/launch-steam.sh"
-  warn "Always start Steam through Rewired/ACCELA — not the plain desktop shortcut — so LD_AUDIT loads."
+  info "Docs: docs/CACHYOS.md in repo (or GitHub)"
+  info "Health:  rewired health"
+  info "Launch:  rewired"
+  warn "Always start Steam through Rewired — not the plain Steam shortcut."
 }
 
 main "$@"
