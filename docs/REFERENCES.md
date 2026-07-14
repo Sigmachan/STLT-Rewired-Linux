@@ -1,6 +1,6 @@
 # References — Linux LuaTools ecosystem
 
-Research sources for Femboy Edition. **Reference only** — Rewired ships its own Lua plugin from `STLT-Rewired`.
+Research sources for Linux Edition. **Reference only** — Rewired ships its own Lua plugin from `STLT-Rewired`.
 
 ## Unlock stack
 

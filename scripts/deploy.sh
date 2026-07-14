@@ -66,7 +66,7 @@ main() {
     ok "Preserved backend/data from previous deployment"
   fi
 
-  ok "Deployed Rewired Femboy Edition -> $dst"
+  ok "Deployed Rewired Linux Edition -> $dst"
   warn "Restart Steam via scripts/launch-steam.sh (SLSsteam/ACCELA must load)."
 }
 

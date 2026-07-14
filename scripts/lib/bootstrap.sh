@@ -4,7 +4,7 @@ set -euo pipefail
 
 _fe_bootstrap_common() {
   local script_dir="${1:-}"
-  FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Femboy-Edition}"
+  FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Linux}"
   FE_BRANCH="${FE_BRANCH:-main}"
   FE_RAW="https://raw.githubusercontent.com/${FE_REPO}/${FE_BRANCH}"
 

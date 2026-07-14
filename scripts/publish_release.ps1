@@ -1,4 +1,4 @@
-# publish_release.ps1 - build Femboy zip and create GitHub release.
+# publish_release.ps1 - build Linux zip and create GitHub release.
 # Run: pwsh -NoProfile -File scripts/publish_release.ps1 -Version 0.1.6
 [CmdletBinding()]
 param(
@@ -16,30 +16,30 @@ if (-not $SkipBuild) {
     & pwsh -NoProfile -File (Join-Path $repoRoot "scripts\build_release.ps1")
 }
 
-$pluginZip = Join-Path $repoRoot "releases\STLT-Rewired-Femboy.zip"
+$pluginZip = Join-Path $repoRoot "releases\STLT-Rewired-Linux.zip"
 if (-not (Test-Path -LiteralPath $pluginZip)) { throw "Missing release asset: $pluginZip" }
 
 $notes = @"
-STLT-Rewired Femboy Edition $Version (Linux)
+STLT-Rewired Linux Edition $Version (Linux)
 
 Full stack install:
-  curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/install.sh | bash
 
 Launch Steam:
-  curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/launch-steam.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/scripts/launch-steam.sh | bash
 
 Plugin-only update:
-  curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/update.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/update.sh | bash
 "@
 
-$bodyFile = Join-Path $env:TEMP ("femboy-release-notes-" + [guid]::NewGuid().ToString("N") + ".md")
+$bodyFile = Join-Path $env:TEMP ("linux-release-notes-" + [guid]::NewGuid().ToString("N") + ".md")
 Set-Content -Path $bodyFile -Value $notes -Encoding UTF8
 
 try {
     if ($Draft) {
-        gh release create $Tag $pluginZip --title "Rewired Femboy Edition $Version" --notes-file $bodyFile --draft
+        gh release create $Tag $pluginZip --title "Rewired Linux Edition $Version" --notes-file $bodyFile --draft
     } else {
-        gh release create $Tag $pluginZip --title "Rewired Femboy Edition $Version" --notes-file $bodyFile
+        gh release create $Tag $pluginZip --title "Rewired Linux Edition $Version" --notes-file $bodyFile
     }
     Write-Host "Release $Tag published." -ForegroundColor Green
 }

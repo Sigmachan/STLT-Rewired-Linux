@@ -4,8 +4,8 @@
 set -euo pipefail
 
 REWIRED_OWNER="${REWIRED_OWNER:-Sigmachan}"
-REWIRED_REPO="${REWIRED_REPO:-STLT-Rewired-Femboy-Edition}"
-PLUGIN_ASSET="${PLUGIN_ASSET:-STLT-Rewired-Femboy.zip}"
+REWIRED_REPO="${REWIRED_REPO:-STLT-Rewired-Linux}"
+PLUGIN_ASSET="${PLUGIN_ASSET:-STLT-Rewired-Linux.zip}"
 TAG_PREFIX="${TAG_PREFIX:-v}"
 SKIP_MILLENNIUM="${SKIP_MILLENNIUM:-0}"
 INSTALL_OST_HINT="${INSTALL_OST_HINT:-1}"
@@ -157,7 +157,7 @@ main() {
 
   if [[ "$INSTALL_OST_HINT" == "1" ]]; then
     warn "Plugin-only install. For full Linux stack use repo root install.sh (enter-the-wired + plugin)."
-    warn "  curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash"
+    warn "  curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/install.sh | bash"
   fi
 
   ok "Done. Restart Steam. Enable luatools (Rewired) in Millennium -> Plugins."

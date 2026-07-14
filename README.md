@@ -1,4 +1,4 @@
-# STLT-Rewired — Femboy Edition (Linux)
+# STLT-Rewired — Linux Edition (Linux)
 
 **Full Rewired on Linux** — same Lua Millennium plugin as [STLT-Rewired](https://github.com/Sigmachan/STLT-Rewired), plus the **SLSsteam + ACCELA** unlock stack and one-shot installers. `arch btw`.
 
@@ -13,19 +13,19 @@ Windows stays on `STLT-Rewired` + optional private Manager.
 ## Quick install (full stack)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/install.sh | bash
 ```
 
 Launch Steam **through Rewired** (LD_AUDIT must load):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/launch-steam.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/scripts/launch-steam.sh | bash
 ```
 
 ## Update
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/update.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/update.sh | bash
 ```
 
 Refresh unlock stack too: `REFRESH_UNLOCK=1` before the curl.
@@ -33,14 +33,14 @@ Refresh unlock stack too: `REFRESH_UNLOCK=1` before the curl.
 ## Health
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/health.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/scripts/health.sh | bash
 ```
 
 ## Local dev (from git checkout)
 
 ```bash
-git clone https://github.com/Sigmachan/STLT-Rewired-Femboy-Edition.git
-cd STLT-Rewired-Femboy-Edition
+git clone https://github.com/Sigmachan/STLT-Rewired-Linux.git
+cd STLT-Rewired-Linux
 bash install.sh                    # full stack
 # or plugin only:
 STEAM_PATH=~/.local/share/Steam bash scripts/deploy.sh

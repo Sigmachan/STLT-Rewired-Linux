@@ -1,16 +1,16 @@
 {
-  "_comment": "GitHub release auto-update for Femboy Edition (Linux plugin + boot).",
+  "_comment": "GitHub release auto-update for Linux Edition (Linux plugin + boot).",
   "github": {
     "owner": "Sigmachan",
-    "repo": "STLT-Rewired-Femboy-Edition",
-    "asset_name": "STLT-Rewired-Femboy.zip",
+    "repo": "STLT-Rewired-Linux",
+    "asset_name": "STLT-Rewired-Linux.zip",
     "tag_prefix": "v"
   },
   "install": {
-    "linux_full": "https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh",
-    "linux_plugin": "https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/install.sh",
-    "linux_update": "https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/update.sh",
-    "linux_launch": "https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/launch-steam.sh",
-    "linux_health": "https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/health.sh"
+    "linux_full": "https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/install.sh",
+    "linux_plugin": "https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/scripts/install.sh",
+    "linux_update": "https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/update.sh",
+    "linux_launch": "https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/scripts/launch-steam.sh",
+    "linux_health": "https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/scripts/health.sh"
   }
 }

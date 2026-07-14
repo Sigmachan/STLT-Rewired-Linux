@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Shared helpers for STLT-Rewired Femboy Edition (Linux control plane).
+# Shared helpers for STLT-Rewired Linux Edition (Linux control plane).
 set -euo pipefail
 
 REWIRED_OWNER="${REWIRED_OWNER:-Sigmachan}"
-PLUGIN_REPO="${PLUGIN_REPO:-STLT-Rewired-Femboy-Edition}"
-PLUGIN_ASSET="${PLUGIN_ASSET:-STLT-Rewired-Femboy.zip}"
+PLUGIN_REPO="${PLUGIN_REPO:-STLT-Rewired-Linux}"
+PLUGIN_ASSET="${PLUGIN_ASSET:-STLT-Rewired-Linux.zip}"
 PLUGIN_INSTALL_URL="${PLUGIN_INSTALL_URL:-https://raw.githubusercontent.com/${REWIRED_OWNER}/${PLUGIN_REPO}/main/scripts/install.sh}"
-FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Femboy-Edition}"
+FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Linux}"
 FE_BRANCH="${FE_BRANCH:-main}"
 FE_RAW="https://raw.githubusercontent.com/${FE_REPO}/${FE_BRANCH}"
 ENTER_THE_WIRED_URL="${ENTER_THE_WIRED_URL:-https://raw.githubusercontent.com/ciscosweater/enter-the-wired/main/enter-the-wired}"
@@ -163,7 +163,7 @@ write_rewired_config() {
   cat >"$CONFIG_FILE" <<EOF
 {
   "version": 1,
-  "edition": "femboy-linux",
+  "edition": "linux",
   "distro": "$distro",
   "steamPath": "$steam",
   "unlockBackend": "slssteam-accela",

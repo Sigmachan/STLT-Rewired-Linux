@@ -1,11 +1,11 @@
-# Handoff — STLT-Rewired Femboy Edition (Linux)
+# Handoff — STLT-Rewired Linux Edition (Linux)
 
 > Snapshot: **2026-07-14**. Док для возврата на CachyOS / передачи другому агенту.
-> Живой репозиторий: https://github.com/Sigmachan/STLT-Rewired-Femboy-Edition
+> Живой репозиторий: https://github.com/Sigmachan/STLT-Rewired-Linux
 
 ## TL;DR
 
-**Femboy Edition** = полный **Rewired** plugin (Lua/Millennium) + Linux control plane (install/launch/health).
+**Linux Edition** = полный **Rewired** plugin (Lua/Millennium) + Linux control plane (install/launch/health).
 Windows остаётся в [`Sigmachan/STLT-Rewired`](https://github.com/Sigmachan/STLT-Rewired).
 Manager (`Rewired.exe`) — private, Linux не использует.
 
@@ -17,7 +17,7 @@ Manager (`Rewired.exe`) — private, Linux не использует.
 
 | Repo | Visibility | Роль |
 |------|------------|------|
-| [STLT-Rewired-Femboy-Edition](https://github.com/Sigmachan/STLT-Rewired-Femboy-Edition) | **public** | Linux: plugin + installers |
+| [STLT-Rewired-Linux](https://github.com/Sigmachan/STLT-Rewired-Linux) | **public** | Linux: plugin + installers |
 | [STLT-Rewired](https://github.com/Sigmachan/STLT-Rewired) | public | Windows plugin (source of truth для фич) |
 | Rewired-Manager | private | Windows recovery only |
 | STLT | private | Legacy Python STLT + linux_platform reference |
@@ -26,7 +26,7 @@ Manager (`Rewired.exe`) — private, Linux не использует.
 **Локальные пути (Windows dev machine):**
 
 - `F:\STLT-Rewired` — Windows plugin
-- `F:\STLT-Rewired-Femboy-Edition` — Linux fork (sync вручную из Rewired)
+- `F:\STLT-Rewired-Linux` — Linux fork (sync вручную из Rewired)
 
 ---
 
@@ -35,7 +35,7 @@ Manager (`Rewired.exe`) — private, Linux не использует.
 ```
 enter-the-wired  →  SLSsteam (LD_AUDIT) + ACCELA (depot keys)
 Millennium       →  luatools plugin (backend/*.lua + public/luatools.js)
-Femboy scripts   →  install.sh, deploy.sh, launch-steam.sh, health.sh, rewired CLI
+Linux scripts   →  install.sh, deploy.sh, launch-steam.sh, health.sh, rewired CLI
 ```
 
 | Linux | Windows |
@@ -50,11 +50,11 @@ Femboy scripts   →  install.sh, deploy.sh, launch-steam.sh, health.sh, rewired
 ## Версии и релиз
 
 - **Plugin version:** `0.1.6` (`plugin.json`)
-- **GitHub release:** [v0.1.6](https://github.com/Sigmachan/STLT-Rewired-Femboy-Edition/releases/tag/v0.1.6)
-- **Asset:** `STLT-Rewired-Femboy.zip` (~1.3 MB)
+- **GitHub release:** [v0.1.6](https://github.com/Sigmachan/STLT-Rewired-Linux/releases/tag/v0.1.6)
+- **Asset:** `STLT-Rewired-Linux.zip` (~1.3 MB)
 - **Updater:** `backend/update.json` → этот repo + asset (не STLT-Rewired)
 
-**Последние коммиты Femboy:**
+**Последние коммиты Linux:**
 
 - `d12f36c` — CachyOS finish: public, `rewired` CLI, `docs/CACHYOS.md`
 - `80f2f8f` — full plugin tree sync from STLT-Rewired
@@ -67,7 +67,7 @@ Femboy scripts   →  install.sh, deploy.sh, launch-steam.sh, health.sh, rewired
 ```bash
 # Shelly (CachyOS) или pacman
 shelly install git curl unzip python steam --no-confirm
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/install.sh | bash
 rewired health
 rewired    # НЕ обычный Steam shortcut
 ```
@@ -87,8 +87,8 @@ bash install.sh
 
 ```bash
 export GITHUB_TOKEN="$(gh auth token)"
-git clone https://github.com/Sigmachan/STLT-Rewired-Femboy-Edition.git
-cd STLT-Rewired-Femboy-Edition && bash install.sh
+git clone https://github.com/Sigmachan/STLT-Rewired-Linux.git
+cd STLT-Rewired-Linux && bash install.sh
 ```
 
 ---
@@ -104,7 +104,7 @@ cd STLT-Rewired-Femboy-Edition && bash install.sh
 | `scripts/health.sh` | Shell health (SLSsteam, ACCELA, LD_AUDIT, Millennium, plugin) |
 | `scripts/lib/common.sh` | Steam paths, SLSsteam/ACCELA detection, config write |
 | `scripts/install-cli.sh` | `~/.local/bin/rewired` |
-| `backend/update.json` | In-plugin updater URLs → Femboy repo |
+| `backend/update.json` | In-plugin updater URLs → Linux repo |
 | `backend/health.lua` | **⚠ Windows-biased** (OST/LumaCore) — см. Known gaps |
 | `deploy.ps1` | Windows deploy (если билдить с Windows) |
 
@@ -118,7 +118,7 @@ cd STLT-Rewired-Femboy-Edition && bash install.sh
 **Linux (на машине с Steam):**
 
 ```bash
-cd ~/STLT-Rewired-Femboy-Edition
+cd ~/STLT-Rewired-Linux
 python3 scripts/build_webkit_bundle.py   # после правок public/luatools.js
 bash scripts/deploy.sh
 ```
@@ -127,18 +127,18 @@ bash scripts/deploy.sh
 
 ```bash
 bash scripts/build_release.sh
-gh release create v0.1.7 releases/STLT-Rewired-Femboy.zip --title "Rewired Femboy Edition 0.1.7"
+gh release create v0.1.7 releases/STLT-Rewired-Linux.zip --title "Rewired Linux Edition 0.1.7"
 ```
 
 **Windows host:**
 
 ```powershell
-cd F:\STLT-Rewired-Femboy-Edition
+cd F:\STLT-Rewired-Linux
 python scripts/build_webkit_bundle.py
 pwsh -NoProfile -File scripts/publish_release.ps1 -Version 0.1.7
 ```
 
-**Sync фич с Windows:** копировать `backend/`, `public/` из `F:\STLT-Rewired` → Femboy, bump `plugin.json` + `update.json`, rebuild webkit, release.
+**Sync фич с Windows:** копировать `backend/`, `public/` из `F:\STLT-Rewired` → Linux, bump `plugin.json` + `update.json`, rebuild webkit, release.
 
 ---
 
@@ -146,7 +146,7 @@ pwsh -NoProfile -File scripts/publish_release.ps1 -Version 0.1.7
 
 1. **E2E не тестировали** на CachyOS/Arch.
 2. **`backend/health.lua`** — Linux unlock checks добавлены в **v0.1.7**; E2E всё ещё нужен.
-3. **Drift** — Femboy = fork; фичи (e.g. library fix match `865bbba` на STLT-Rewired) могут отставать, пока не sync.
+3. **Drift** — Linux = fork; фичи (e.g. library fix match `865bbba` на STLT-Rewired) могут отставать, пока не sync.
 4. **Third-party stack** — [enter-the-wired](https://github.com/ciscosweater/enter-the-wired), Headcrab/SLSsteam, ACCELA — вне нашего контроля.
 5. **Нет CI** — нет автоматического smoke на Linux.
 6. **Старый STLT Linux glue** (`linux_platform.py`, `slssteam_config.py` в [LuaToolsLinux](https://github.com/Star123451/LuaToolsLinux)) — **не портирован** в Lua plugin; только bash helpers.
@@ -170,9 +170,9 @@ pwsh -NoProfile -File scripts/publish_release.ps1 -Version 0.1.7
 
 1. **Прогнать E2E на CachyOS** — зафиксировать баги.
 2. **Linux branch в `health.lua`** — SLSsteam/ACCELA/LD_AUDIT вместо OST checks.
-3. **Sync** library fix match + последние коммиты STLT-Rewired → Femboy.
+3. **Sync** library fix match + последние коммиты STLT-Rewired → Linux.
 4. **Optional:** port depot-download handoff to ACCELA `run.sh` (old STLT 10.1 flow).
-5. **Optional:** AUR package `stlt-rewired-femboy`.
+5. **Optional:** AUR package `stlt-rewired-linux`.
 6. **Optional:** CI smoke — `bash scripts/health.sh` dry-run in container (limited value without Steam).
 
 ---
@@ -200,5 +200,5 @@ pwsh -NoProfile -File scripts/publish_release.ps1 -Version 0.1.7
 
 ## Chat context
 
-Решение родилось из идеи **«STLT Rewired Femboy edition»** (arch btw) — отдельный Linux repo, чтобы Windows-first `STLT-Rewired` не тащил SLSsteam/ACCELA.
-Cursor transcript (Jul 2026): поиск «femboy edition» → bootstrap → full plugin sync → public + CACHYOS docs.
+Решение родилось из идеи **«STLT Rewired Linux edition»** (arch btw) — отдельный Linux repo, чтобы Windows-first `STLT-Rewired` не тащил SLSsteam/ACCELA.
+Cursor transcript (Jul 2026): поиск «linux edition» → bootstrap → full plugin sync → public + CACHYOS docs.

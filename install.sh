@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# STLT-Rewired — Femboy Edition (Linux)
+# STLT-Rewired — Linux Edition (Linux)
 # One-shot: enter-the-wired (SLSsteam + ACCELA) + Millennium + Rewired plugin.
 #
-#   curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/install.sh | bash
 #
 # Env:
 #   SKIP_UNLOCK=1      Skip enter-the-wired
@@ -18,7 +18,7 @@ _fe_via_pipe() {
 }
 
 if _fe_via_pipe; then
-  FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Femboy-Edition}"
+  FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Linux}"
   FE_BRANCH="${FE_BRANCH:-main}"
   FE_RAW="https://raw.githubusercontent.com/${FE_REPO}/${FE_BRANCH}"
   WORK_DIR="$(mktemp -d)"
@@ -39,7 +39,7 @@ fi
 banner() {
   cat <<'EOF'
   ╭──────────────────────────────────────────╮
-  │  STLT-Rewired — Femboy Edition (Linux)   │
+  │  STLT-Rewired — Linux Edition (Linux)   │
   │  arch btw · enter-the-wired · luatools   │
   ╰──────────────────────────────────────────╯
 EOF
@@ -117,7 +117,7 @@ install_desktop_entry() {
   fi
   local apps_dir="$HOME/.local/share/applications"
   mkdir -p "$apps_dir"
-  cat >"$apps_dir/rewired-femboy-steam.desktop" <<EOF
+  cat >"$apps_dir/rewired-linux-steam.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=Steam (Rewired)
@@ -128,7 +128,7 @@ Terminal=false
 Categories=Game;
 StartupNotify=true
 EOF
-  ok "Desktop entry -> $apps_dir/rewired-femboy-steam.desktop"
+  ok "Desktop entry -> $apps_dir/rewired-linux-steam.desktop"
 }
 
 install_cli_helper() {
@@ -158,7 +158,7 @@ main() {
   install_desktop_entry
 
   echo
-  ok "Femboy Edition install complete."
+  ok "Linux Edition install complete."
   info "Docs: docs/CACHYOS.md in repo (or GitHub)"
   info "Health:  rewired health"
   info "Launch:  rewired"

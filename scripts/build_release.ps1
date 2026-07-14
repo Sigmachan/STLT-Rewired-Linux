@@ -4,7 +4,7 @@
 param(
     [string]$RepoRoot = (Split-Path $PSScriptRoot -Parent),
     [string]$OutDir = (Join-Path (Split-Path $PSScriptRoot -Parent) "releases"),
-    [string]$AssetName = "STLT-Rewired-Femboy.zip"
+    [string]$AssetName = "STLT-Rewired-Linux.zip"
 )
 
 $ErrorActionPreference = "Stop"

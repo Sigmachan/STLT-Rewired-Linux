@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install-deps.sh — OS packages for Rewired Femboy Edition (Shelly / pacman / apt / dnf).
+# install-deps.sh — OS packages for Rewired Linux Edition (Shelly / pacman / apt / dnf).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

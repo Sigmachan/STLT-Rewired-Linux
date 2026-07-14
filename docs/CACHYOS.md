@@ -1,4 +1,4 @@
-# CachyOS / Arch — Rewired Femboy Edition
+# CachyOS / Arch — Rewired Linux Edition
 
 Copy-paste на свежей **CachyOS April 2026+** (Shelly) или любом Arch.
 
@@ -14,7 +14,7 @@ shelly install git curl unzip python steam --no-confirm
 Наш installer сам выберет Shelly → pacman → apt → dnf:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/install-deps.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/scripts/install-deps.sh | bash
 ```
 
 Классический pacman тоже ок:
@@ -26,7 +26,7 @@ sudo pacman -S --needed git curl unzip python steam
 ## 1. Полная установка (unlock + Millennium + плагин)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/install.sh | bash
 ```
 
 Без системных deps (если уже стоят): `SKIP_DEPS=1 bash install.sh`
@@ -34,7 +34,7 @@ curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Editi
 ## 2. CLI
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/install-cli.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/scripts/install-cli.sh | bash
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
 ```
 
@@ -58,7 +58,7 @@ rewired health          # shell
 
 ## 5. Первый раз в Steam
 
-1. Millennium → Plugins → **luatools (Rewired Femboy Edition)** — ON  
+1. Millennium → Plugins → **luatools (Rewired Linux Edition)** — ON  
 2. Rewired UI → Setup — ManifestHub / Ryuu  
 3. Add game по AppID  
 

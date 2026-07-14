@@ -1,22 +1,22 @@
-# Quick install — Femboy Edition (Linux)
+# Quick install — Linux Edition (Linux)
 
 ## Full stack (recommended)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/launch-steam.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/scripts/launch-steam.sh | bash
 ```
 
 ## Plugin only (unlock already installed)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/scripts/install.sh | bash
 ```
 
 ## Update
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/update.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/update.sh | bash
 ```
 
 ## Environment
@@ -32,14 +32,14 @@ curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Editi
 
 ## Auto-update
 
-In-plugin updater reads `backend/update.json` → GitHub release `STLT-Rewired-Femboy.zip` on this repo.
+In-plugin updater reads `backend/update.json` → GitHub release `STLT-Rewired-Linux.zip` on this repo.
 
 ## Maintainers
 
 ```bash
 python3 scripts/build_webkit_bundle.py
 bash scripts/build_release.sh
-gh release create v0.1.6 releases/STLT-Rewired-Femboy.zip --title "Rewired Femboy Edition v0.1.6"
+gh release create v0.1.6 releases/STLT-Rewired-Linux.zip --title "Rewired Linux Edition v0.1.6"
 ```
 
 Windows build host: `pwsh -NoProfile -File scripts/publish_release.ps1 -Version 0.1.6`

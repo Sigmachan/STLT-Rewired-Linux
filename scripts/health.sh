@@ -7,7 +7,7 @@ _fe_via_pipe() {
 }
 
 if _fe_via_pipe; then
-  FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Femboy-Edition}"
+  FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Linux}"
   FE_BRANCH="${FE_BRANCH:-main}"
   FE_RAW="https://raw.githubusercontent.com/${FE_REPO}/${FE_BRANCH}"
   work="$(mktemp -d)"
@@ -24,7 +24,7 @@ fi
 
 main() {
   local steam="" issues=0
-  info "Rewired Femboy Edition — health check"
+  info "Rewired Linux Edition — health check"
   info "Distro: $(detect_distro_id)"
   echo
 
@@ -91,7 +91,7 @@ main() {
     ok "All checks passed. Launch Steam via: scripts/launch-steam.sh"
     exit 0
   fi
-  warn "$issues issue(s). Fix with: curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash"
+  warn "$issues issue(s). Fix with: curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/install.sh | bash"
   exit 1
 }
 

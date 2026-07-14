@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# build_release.sh — STLT-Rewired-Femboy.zip for GitHub Releases.
+# build_release.sh — STLT-Rewired-Linux.zip for GitHub Releases.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT_DIR="${OUT_DIR:-$REPO_ROOT/releases}"
-ASSET_NAME="${ASSET_NAME:-STLT-Rewired-Femboy.zip}"
+ASSET_NAME="${ASSET_NAME:-STLT-Rewired-Linux.zip}"
 
 cd "$REPO_ROOT"
 python3 scripts/build_webkit_bundle.py

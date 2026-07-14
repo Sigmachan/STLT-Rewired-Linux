@@ -197,7 +197,7 @@ local function _chk_unlock_stack()
         end
         return _check(
             "unlock_stack", "Unlock backend", "fail",
-            "SLSsteam/ACCELA not detected. Run: curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash",
+            "SLSsteam/ACCELA not detected. Run: curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Linux/main/install.sh | bash",
             { label = "Show install URL", ipc = "GetUpdateStatus", args = {} }
         )
     end

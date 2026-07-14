@@ -1,7 +1,7 @@
 {
     "$schema": "https://raw.githubusercontent.com/SteamClientHomebrew/Millennium/main/src/system/plugin-schema.json",
     "name": "luatools",
-    "common_name": "Rewired (Femboy Edition)",
+    "common_name": "Rewired (Linux)",
     "description": "STLT Rewired — Linux edition. Millennium 3.x Lua backend, native callServerMethod IPC. SLSsteam + ACCELA unlock stack via enter-the-wired. arch btw.",
     "version": "0.1.7",
     "useBackend": true,

@@ -1,4 +1,4 @@
-# Architecture — Femboy Edition
+# Architecture — Linux Edition
 
 ## Three layers (same as ecosystem)
 
@@ -48,10 +48,10 @@ flowchart TB
 - No Python HTTP bridge (dropped in Rewired; native Lua IPC only)
 - No Proton/compat tooling in the installer
 - Plugin source lives **in this repo** (not pulled from STLT-Rewired releases during git-clone install)
-- Release zip: `STLT-Rewired-Femboy.zip` for curl-only installs without git
+- Release zip: `STLT-Rewired-Linux.zip` for curl-only installs without git
 
 ## Future (optional)
 
 - TUI wrapper (ratatui) like LTBox — health + launch in one binary
-- AUR package `stlt-rewired-femboy` pointing at these scripts
+- AUR package `stlt-rewired-linux` pointing at these scripts
 - Hook plugin RPC to call ACCELA for depot download after `.lua` write (old STLT 10.1 flow)

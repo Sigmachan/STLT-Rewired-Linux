@@ -7,7 +7,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/lib/bootstrap.sh"
 _fe_bootstrap_common "$SCRIPT_DIR"
 
-FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Femboy-Edition}"
+FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Linux}"
 FE_BRANCH="${FE_BRANCH:-main}"
 FE_RAW="https://raw.githubusercontent.com/${FE_REPO}/${FE_BRANCH}"
 BIN_DIR="${HOME}/.local/bin"
@@ -33,7 +33,7 @@ case "\${1:-}" in
     ;;
   *)
     cat <<USAGE
-Rewired Femboy Edition — ~/.local/bin/rewired
+Rewired Linux Edition — ~/.local/bin/rewired
 
   rewired              Launch Steam (SLSsteam + ACCELA)
   rewired launch       Same

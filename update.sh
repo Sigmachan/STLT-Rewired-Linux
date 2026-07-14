@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# update.sh — update Femboy Edition plugin (+ optional unlock refresh).
+# update.sh — update Linux Edition plugin (+ optional unlock refresh).
 set -euo pipefail
 
 _fe_via_pipe() {
@@ -7,7 +7,7 @@ _fe_via_pipe() {
 }
 
 if _fe_via_pipe; then
-  FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Femboy-Edition}"
+  FE_REPO="${FE_REPO:-Sigmachan/STLT-Rewired-Linux}"
   FE_BRANCH="${FE_BRANCH:-main}"
   FE_RAW="https://raw.githubusercontent.com/${FE_REPO}/${FE_BRANCH}"
   WORK_DIR="$(mktemp -d)"
