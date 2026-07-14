@@ -25,19 +25,8 @@ case "\${1:-}" in
   health|doctor|check)
     exec bash <(curl -fsSL "\${FE_RAW}/scripts/health.sh") "\${@:2}"
     ;;
-  update|upgrade)
+  update)
     exec bash <(curl -fsSL "\${FE_RAW}/update.sh") "\${@:2}"
-    ;;
-  update-upstream|upstream)
-    shift
-    exec bash <(curl -fsSL "\${FE_RAW}/scripts/update-upstream.sh") "\$@"
-    ;;
-  repos|setup-repos)
-    exec sudo bash <(curl -fsSL "\${FE_RAW}/scripts/setup-arch-repos.sh") "\${@:2}"
-    ;;
-  gaming|stack)
-    shift
-    exec bash <(curl -fsSL "\${FE_RAW}/scripts/install-gaming-stack.sh") "\$@"
     ;;
   install)
     exec bash <(curl -fsSL "\${FE_RAW}/install.sh") "\${@:2}"
@@ -49,11 +38,7 @@ Rewired Femboy Edition — ~/.local/bin/rewired
   rewired              Launch Steam (SLSsteam + ACCELA)
   rewired launch       Same
   rewired health       Stack health check
-  rewired update       Update plugin (release)
-  rewired update-upstream [--all]  Plugin + optional unlock/Millennium
-  rewired repos        Enable Chaotic-AUR + ALHP (sudo)
-  rewired gaming       Install curated gaming stack (GAMING_PROFILE=gaming)
-  rewired stack        Same as gaming
+  rewired update       Update plugin
   rewired install      Full stack install
 USAGE
     ;;

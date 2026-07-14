@@ -9,8 +9,6 @@
 #   SKIP_PLUGIN=1      Skip Millennium + luatools plugin
 #   SKIP_MILLENNIUM=1  Skip Millennium install
 #   SKIP_CLI=1         Skip ~/.local/bin/rewired helper
-#   ENABLE_ARCH_REPOS=1  Chaotic-AUR + ALHP (default on Arch)
-#   GAMING_PROFILE=rewired|gaming|tkg  Package stack (default rewired)
 #   STEAM_PATH=...     Override Steam root
 #   GITHUB_TOKEN=...   Private repo / API rate limit
 set -euo pipefail
@@ -45,27 +43,6 @@ banner() {
   │  arch btw · enter-the-wired · luatools   │
   ╰──────────────────────────────────────────╯
 EOF
-}
-
-install_arch_repos() {
-  if [[ "${ENABLE_ARCH_REPOS:-1}" != "1" ]]; then
-    warn "Skipping Chaotic-AUR + ALHP (ENABLE_ARCH_REPOS=0)."
-    return 0
-  fi
-  local id
-  id="$(detect_distro_id)"
-  if [[ "$id" != *arch* && "$id" != "cachyos" && "$id" != "arch" ]]; then
-    return 0
-  fi
-  if ! command -v pacman >/dev/null 2>&1; then
-    return 0
-  fi
-  if [[ -f "$REPO_ROOT/scripts/setup-arch-repos.sh" ]]; then
-    info "Setting up Chaotic-AUR + ALHP (optimized repos)..."
-    sudo bash "$REPO_ROOT/scripts/setup-arch-repos.sh" || warn "Arch repos setup failed — continue manually: rewired repos"
-  else
-    curl -fsSL "$FE_RAW/scripts/setup-arch-repos.sh" | sudo bash || warn "Arch repos setup failed"
-  fi
 }
 
 install_system_deps() {
@@ -172,7 +149,6 @@ main() {
   echo
 
   install_system_deps
-  install_arch_repos
   install_unlock_stack
   install_plugin_stack
 

@@ -103,8 +103,7 @@ cd STLT-Rewired-Femboy-Edition && bash install.sh
 | `scripts/launch-steam.sh` | ACCELA launcher или patched `steam.sh` |
 | `scripts/health.sh` | Shell health (SLSsteam, ACCELA, LD_AUDIT, Millennium, plugin) |
 | `scripts/lib/common.sh` | Steam paths, SLSsteam/ACCELA detection, config write |
-| `scripts/setup-arch-repos.sh` | Chaotic-AUR + ALHP (sudo, idempotent) |
-| `scripts/update-upstream.sh` | Plugin/unlock/Millennium from upstream |
+| `scripts/install-cli.sh` | `~/.local/bin/rewired` |
 | `backend/update.json` | In-plugin updater URLs → Femboy repo |
 | `backend/health.lua` | **⚠ Windows-biased** (OST/LumaCore) — см. Known gaps |
 | `deploy.ps1` | Windows deploy (если билдить с Windows) |
@@ -167,16 +166,11 @@ pwsh -NoProfile -File scripts/publish_release.ps1 -Version 0.1.7
 
 ---
 
-| `scripts/install-cli.sh` | `~/.local/bin/rewired` |
-
-**UPM** — отдельный проект (Distendo), **не** часть Femboy Edition.
-
 ## Next work (priority)
 
 1. **Прогнать E2E на CachyOS** — зафиксировать баги.
-2. ~~Linux branch в `health.lua`~~ — v0.1.7+
-3. **`rewired update-upstream --all`** после возврата на CachyOS
-4. Sync library fix match с STLT-Rewired → Femboy
+2. **Linux branch в `health.lua`** — SLSsteam/ACCELA/LD_AUDIT вместо OST checks.
+3. **Sync** library fix match + последние коммиты STLT-Rewired → Femboy.
 4. **Optional:** port depot-download handoff to ACCELA `run.sh` (old STLT 10.1 flow).
 5. **Optional:** AUR package `stlt-rewired-femboy`.
 6. **Optional:** CI smoke — `bash scripts/health.sh` dry-run in container (limited value without Steam).
