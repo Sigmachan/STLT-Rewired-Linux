@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# install-stack-packages.sh — curated useful packages (AUR → chaotic → cachy → extra).
+# install-stack-packages.sh — install ONLY missing packages from manifest (no bulk rebuild).
 #
-#   bash scripts/install-stack-packages.sh
-#   STACK_PROFILE=gaming bash scripts/install-stack-packages.sh
-#   STACK_PROFILE=tkg bash scripts/install-stack-packages.sh --list
+#   bash scripts/install-stack-packages.sh              # core (Rewired deps)
+#   STACK_PROFILE=perf bash scripts/install-stack-packages.sh   # TKG/perf only
+#   STACK_PROFILE=all bash scripts/install-stack-packages.sh    # core + perf
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -12,7 +12,7 @@ source "$SCRIPT_DIR/lib/bootstrap.sh"
 _fe_bootstrap_common "$SCRIPT_DIR"
 
 MANIFEST="${MANIFEST:-$SCRIPT_DIR/packages/rewired-stack.tsv}"
-STACK_PROFILE="${STACK_PROFILE:-perf}"
+STACK_PROFILE="${STACK_PROFILE:-core}"
 LIST_ONLY=0
 DRY_RUN=0
 
@@ -20,17 +20,18 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --list) LIST_ONLY=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
-    --profile) STACK_PROFILE="${2:-gaming}"; shift 2 ;;
+    --profile) STACK_PROFILE="${2:-core}"; shift 2 ;;
     -h|--help)
       cat <<'EOF'
-Performance-only packages (AUR → chaotic → cachy → extra).
+Install missing packages only — never runs pacman -Syu / full rebuild.
 
-  bash scripts/install-stack-packages.sh
+Profiles:
+  core     — git curl steam python (default, Rewired minimum)
+  perf     — TKG/perf only: proton-tkg, wine-tkg, cachy kernel (chaotic first)
+  all      — core + perf
+
   bash scripts/install-stack-packages.sh --list
-  bash scripts/install-stack-packages.sh --dry-run
-
-Manifest: scripts/packages/rewired-stack.tsv (edit to taste)
-Skip during full install: SKIP_STACK=1
+  STACK_PROFILE=perf bash scripts/install-stack-packages.sh
 EOF
       exit 0
       ;;
@@ -40,7 +41,15 @@ done
 
 profile_matches() {
   local tag="$1"
-  [[ "$tag" == "${STACK_PROFILE:-perf}" ]]
+  case "$STACK_PROFILE" in
+    core) [[ "$tag" == "core" ]] ;;
+    perf) [[ "$tag" == "perf" ]] ;;
+    all)  [[ "$tag" == "core" || "$tag" == "perf" ]] ;;
+    # legacy aliases
+    tkg|gaming) [[ "$tag" == "perf" || "$tag" == "core" ]] ;;
+    full) true ;;
+    *) die "Unknown STACK_PROFILE: $STACK_PROFILE (core|perf|all)" ;;
+  esac
 }
 
 _pkg_installed() {
@@ -153,7 +162,7 @@ main() {
     exit 0
   fi
 
-  info "Performance stack · AUR → chaotic → cachy → extra"
+  info "Rewired stack · profile=$STACK_PROFILE · chaotic→aur (perf) · skip installed · no -Syu"
   info "Distro: $(detect_distro_id)"
 
   if command -v shelly >/dev/null 2>&1; then
@@ -171,7 +180,7 @@ main() {
 
   echo
   if [[ "$failed" -eq 0 ]]; then
-    ok "Performance stack installed."
+    ok "Stack profile '$STACK_PROFILE' complete."
   else
     warn "$failed required package(s) missing — see warnings above."
   fi

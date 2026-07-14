@@ -1,22 +1,37 @@
-# Performance stack — Rewired Femboy
+# Curated stack — Rewired Femboy
 
-Только пакеты с **реальным** влиянием на производительность в играх/Steam.
+**Не пересобирает систему.** Ставит только **отсутствующие** пакеты (`pacman -S --needed`).  
+Нет `pacman -Syu`, нет gamemode/mangohud/aur-мусора.
 
-| Пакет | Зачем |
-|-------|--------|
-| `gamemode` | CPU governor / приоритет процесса в игре |
-| `lib32-vulkan-icd-loader` + `lib32-mesa` | 32-bit Vulkan/OpenGL path (Proton/Steam) |
-| `proton-tkg` | TKG Proton — часто быстрее stock |
-| `linux-cachyos` / `-lts` | Cachy kernel (optional, если ещё не стоит) |
+## Профили
 
-**Не ставим:** mangohud, protonup, STL, obs, vulkan-tools — это не perf.
-
-Rewired deps (`git`, `steam`, …) — отдельно через `install-deps.sh`.
+| Profile | Что |
+|---------|-----|
+| `core` | git, curl, steam, python — **default** при `install.sh` |
+| `perf` | только TKG/perf: proton-tkg, wine-tkg, cachy kernel |
+| `all` | core + perf |
 
 ```bash
-rewired stack              # default: perf-only manifest
 rewired stack --list
-SKIP_STACK=1 bash install.sh   # без perf-пакетов
+rewired stack                         # core
+STACK_PROFILE=perf rewired stack      # когда нужен TKG-стек
 ```
 
-Редактируй `rewired-stack.tsv` если нужен только kernel или только proton.
+## Источники для perf
+
+Порядок в `rewired-stack.tsv`: **chaotic → aur → cachy**  
+Сначала бинарник Chaotic-AUR (без локальной сборки), AUR только если нет в chaotic.
+
+## Добавить свой perf-пакет
+
+```
+my-tkg-pkg	chaotic,aur	1	perf
+```
+
+`1` = optional. Редактируй под GPU (nvidia-dkms уже optional).
+
+## Не сюда
+
+- QoL (mangohud, gamemode, protonup-qt) — ставь сам через Shelly если надо
+- UPM — отдельный проект
+- `shelly upgrade` / полный `-Syu` — это ты сам, не Rewired
