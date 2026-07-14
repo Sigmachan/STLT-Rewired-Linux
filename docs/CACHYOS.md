@@ -1,61 +1,46 @@
 # CachyOS / Arch — Rewired Femboy Edition
 
-## Оптимизация (Chaotic-AUR + ALHP)
+## Curated stack (AUR → chaotic → cachy)
 
-Prebuilt репозитории — **без** UPM и без лишних локальных сборок (кроме одноразового alhp-keyring через Shelly, если нет в кэше):
+Не просто «включить репы» — **manifest** с полезным софтом для Steam/Rewired.
 
-```bash
-sudo bash scripts/setup-arch-repos.sh
-# или
-rewired repos
-```
-
-- **Chaotic-AUR** — бинарные пакеты с AUR (proton-tkg, kernel-tkg и т.д. ставишь сам, когда нужно)
-- **ALHP** — `-O3`/LTO core/extra/multilib под твой `x86-64-v2/v3/v4` (авто по CPU / makepkg.conf)
-
-Системные пакеты отдельно:
+Приоритет: **AUR** (Shelly) → **chaotic-aur** (бинарник) → **cachy** → **extra**.
 
 ```bash
-shelly upgrade --no-confirm
+rewired stack --list
+rewired stack                          # profile gaming (default)
+STACK_PROFILE=tkg rewired stack        # + proton-tkg, optional cachy kernel
+STACK_PROFILE=full rewired stack       # + aur-tools (protonup-qt, STL, …)
 ```
 
-## Обновление Rewired с upstream
+Manifest: `scripts/packages/rewired-stack.tsv` — правь под себя (AMD/NVIDIA lib32).
+
+| Profile | Пакеты |
+|---------|--------|
+| `core` | git, curl, steam, python |
+| `gaming` | + gamemode, mangohud, vulkan |
+| `tkg` | + proton-tkg, wine-tkg (chaotic fallback) |
+| `full` | + protonup-qt, steamtinkerlaunch, … |
+
+## Repos (разово)
 
 ```bash
-rewired update-upstream --check    # что отстаёт
-rewired update-upstream            # только plugin (GitHub release)
-rewired update-upstream --all      # plugin + enter-the-wired + Millennium
+rewired repos    # Chaotic-AUR + ALHP
 ```
 
-| Команда | Что тянет |
-|---------|-----------|
-| `rewired update` | Plugin zip / deploy |
-| `rewired update-upstream` | Plugin + статус SLSsteam/ACCELA/Millennium |
-| `rewired update-upstream --unlock` | + enter-the-wired |
-| `rewired update-upstream --millennium` | + steambrew Millennium |
-| `rewired update-upstream --all` | Всё выше |
-
-UPM — **отдельный проект**, в Femboy Edition не встроен.
-
-## Быстрый install
+## Full Rewired install
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash
+# STACK_PROFILE=tkg SKIP_STACK=1  — overrides
 ```
 
-По умолчанию на Arch/CachyOS: deps → **Chaotic-AUR + ALHP** → unlock → plugin.
-
-Отключить repos: `ENABLE_ARCH_REPOS=0 bash install.sh`
-
-## Запуск Steam
+## Upstream (plugin / unlock)
 
 ```bash
+rewired update-upstream --check
+rewired update-upstream --all
 rewired
 ```
 
-## Flatpak Steam
-
-```bash
-export STEAM_PATH="$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam"
-bash install.sh
-```
+UPM — отдельный проект, сюда не входит.

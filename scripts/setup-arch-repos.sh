@@ -125,8 +125,8 @@ main() {
 
   echo
   ok "Arch repos ready: Chaotic-AUR + ALHP (x86-64-${level})"
-  info "Upgrade optimized system packages: shelly upgrade  (or pacman -Syu)"
-  warn "Rewired stack update is separate: rewired update-upstream"
+  info "Curated packages: bash scripts/install-stack-packages.sh  (or rewired stack)"
+  info "Rewired plugin: rewired update-upstream"
 }
 
 main "$@"
