@@ -112,14 +112,17 @@ end
 
 function M.self_heal()
     local healed = {}
+    local platform = "windows"
+    local ok_h, report = pcall(health.run_health_check, nil, true)
+    if ok_h and report and report.platform then platform = report.platform end
     if not M.has_seen_setup() then
-        return { success = true, ran = false, healed = healed, platform = "windows" }
+        return { success = true, ran = false, healed = healed, platform = platform }
     end
     local ok, res = pcall(unlock_paths.ensure_lua_script_dir)
     if ok and res then
         table.insert(healed, "Ensured unlock script directory")
     end
-    return { success = true, ran = true, healed = healed, platform = "windows" }
+    return { success = true, ran = true, healed = healed, platform = platform }
 end
 
 return M

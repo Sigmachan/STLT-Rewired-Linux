@@ -7,7 +7,7 @@
 
 local fs          = require("fs")
 local steam_utils = require("steam_utils")
-local st          = require("st_util")
+local st = require("st_util")
 
 local M = {}
 
@@ -133,6 +133,7 @@ end
 
 local function _backend_label()
     local backend = unlock_paths.resolve_backend()
+    if backend == "slssteam" then return "SLSsteam + ACCELA (Linux)" end
     if backend == "opensteamtool" then return "OpenSteamTool (config/lua)" end
     if backend == "steamtools" then return "SteamTools (stplug-in)" end
     if backend == "lumacore" then return "LumaCore (stplug-in)" end
@@ -140,8 +141,13 @@ local function _backend_label()
     return "none detected"
 end
 
+local function _platform_name()
+    if st.is_linux() then return "Linux" end
+    return "Windows"
+end
+
 local function _chk_platform()
-    return _check("platform", "Platform", "info", "Windows · " .. _backend_label())
+    return _check("platform", "Platform", "info", _platform_name() .. " · " .. _backend_label())
 end
 
 local function _chk_steam_root()
@@ -168,6 +174,34 @@ local function _chk_lua_script_dir()
 end
 
 local function _chk_unlock_stack()
+    if st.is_linux() then
+        local steam = steam_utils.detect_steam_install_path() or ""
+        local status = unlock_paths.get_unlock_status()
+        local parts = {}
+        if status.slssteam then
+            table.insert(parts, "SLSsteam at " .. tostring(status.slssteamDir or ""))
+        end
+        if status.accela then
+            table.insert(parts, "ACCELA at " .. tostring(status.accelaDir or ""))
+        end
+        if status.ldAuditPatched then
+            table.insert(parts, "steam.sh LD_AUDIT patched")
+        end
+        if #parts > 0 then
+            local sev = "ok"
+            if status.slssteam and not status.ldAuditPatched then
+                sev = "warn"
+                table.insert(parts, "steam.sh LD_AUDIT missing — launch via rewired/ACCELA")
+            end
+            return _check("unlock_stack", "Unlock backend", sev, table.concat(parts, " · "))
+        end
+        return _check(
+            "unlock_stack", "Unlock backend", "fail",
+            "SLSsteam/ACCELA not detected. Run: curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash",
+            { label = "Show install URL", ipc = "GetUpdateStatus", args = {} }
+        )
+    end
+
     local backend = unlock_paths.resolve_backend()
     if backend ~= "none" then
         local status = unlock_paths.get_unlock_status()
@@ -309,7 +343,7 @@ function M.run_health_check(appid, quick)
 
     return {
         success = true,
-        platform = "windows",
+        platform = st.is_linux() and "linux" or "windows",
         overall = worst,
         summary = summary,
         checks = checks,

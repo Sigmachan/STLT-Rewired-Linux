@@ -3,7 +3,7 @@
     "name": "luatools",
     "common_name": "Rewired (Femboy Edition)",
     "description": "STLT Rewired — Linux edition. Millennium 3.x Lua backend, native callServerMethod IPC. SLSsteam + ACCELA unlock stack via enter-the-wired. arch btw.",
-    "version": "0.1.6",
+    "version": "0.1.7",
     "useBackend": true,
     "backendType": "lua",
     "include": [

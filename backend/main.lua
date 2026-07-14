@@ -1684,15 +1684,32 @@ function LogFrontend(message)
     return json_ok({ success = true })
 end
 
--- ── Windows platform: compat tools / Linux preflight are not applicable ──────
--- STLT's frontend gates these behind a platform check; we report "windows" so
--- the Linux Proton / SLSsteam paths stay hidden, and give honest errors if hit.
+-- ── Platform: Linux uses SLSsteam/ACCELA; Windows uses OST/SteamTools ─────────
 
 function GetCompatToolStatus()
+    local st = require("st_util")
+    if st.is_linux() then
+        local status = unlock_paths.get_unlock_status()
+        return json_ok({
+            success = true,
+            platform = "linux",
+            slssteam = status.slssteam,
+            accela = status.accela,
+            ldAuditPatched = status.ldAuditPatched,
+        })
+    end
     return json_ok({ success = true, platform = "windows" })
 end
 
 function FixCompatToolsForActivated(contentScriptQuery, force, tool)
+    local st = require("st_util")
+    if st.is_linux() then
+        return json_ok({
+            success = false,
+            platform = "linux",
+            error = "On Linux use Proton via Steam game properties. Launch Steam via rewired/ACCELA so SLSsteam loads.",
+        })
+    end
     return json_ok({ success = false, platform = "windows",
         error = "Proton compat tools are Linux-only; Windows uses native Steam." })
 end

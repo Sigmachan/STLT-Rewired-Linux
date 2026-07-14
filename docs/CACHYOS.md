@@ -1,80 +1,74 @@
 # CachyOS / Arch — Rewired Femboy Edition
 
-Copy-paste на свежей системе с нативным Steam (не Flatpak, если можешь — проще).
+Copy-paste на свежей **CachyOS April 2026+** (Shelly) или любом Arch.
 
-## 1. Зависимости
+## 0. Пакетный менеджер: Shelly
+
+CachyOS по умолчанию ставит **Shelly** (Rust/libalpm) вместо Octopi. CLI:
 
 ```bash
-sudo pacman -S --needed git curl unzip python python3 steam
+shelly sync
+shelly install git curl unzip python steam --no-confirm
 ```
 
-## 2. Полная установка (unlock + Millennium + плагин)
+Наш installer сам выберет Shelly → pacman → apt → dnf:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/install-deps.sh | bash
+```
+
+Классический pacman тоже ок:
+
+```bash
+sudo pacman -S --needed git curl unzip python steam
+```
+
+## 1. Полная установка (unlock + Millennium + плагин)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash
 ```
 
-Если репо private и curl 404:
+Без системных deps (если уже стоят): `SKIP_DEPS=1 bash install.sh`
 
-```bash
-export GITHUB_TOKEN="$(gh auth token)"   # или свой PAT
-curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" \
-  https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/install.sh | bash
-```
-
-Или из git:
-
-```bash
-git clone https://github.com/Sigmachan/STLT-Rewired-Femboy-Edition.git ~/STLT-Rewired-Femboy-Edition
-cd ~/STLT-Rewired-Femboy-Edition
-bash install.sh
-```
-
-## 3. CLI (опционально)
+## 2. CLI
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/install-cli.sh | bash
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
 ```
 
-## 4. Запуск Steam
+## 3. Запуск Steam
 
-**Не** через обычную иконку Steam — только так:
+**Не** через обычную иконку Steam — только:
 
 ```bash
 rewired
-# или
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/scripts/launch-steam.sh | bash
 ```
 
-Или ярлык **Steam (Rewired)** в меню приложений (ставится install.sh).
+Или ярлык **Steam (Rewired)** в меню.
 
-## 5. Проверка
+## 4. Проверка
 
 ```bash
-rewired health
+rewired health          # shell
 ```
 
-Должны быть зелёные: SLSsteam, ACCELA, LD_AUDIT, Millennium, luatools.
+В Steam: Health Scan → **System setup** теперь показывает SLSsteam/ACCELA (не OST).
 
-## 6. Первый раз в Steam
+## 5. Первый раз в Steam
 
-1. Millennium → Plugins → **luatools (Rewired Femboy Edition)** — включить  
-2. Rewired UI → Health/Setup — secrets (ManifestHub, Ryuu)  
+1. Millennium → Plugins → **luatools (Rewired Femboy Edition)** — ON  
+2. Rewired UI → Setup — ManifestHub / Ryuu  
 3. Add game по AppID  
 
-## 7. Обновление
+## 6. Обновление
 
 ```bash
 rewired update
-# или
-curl -fsSL https://raw.githubusercontent.com/Sigmachan/STLT-Rewired-Femboy-Edition/main/update.sh | bash
 ```
 
 ## Flatpak Steam
-
-Если Steam только Flatpak:
 
 ```bash
 export STEAM_PATH="$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam"
@@ -86,10 +80,8 @@ rewired launch
 
 | Проблема | Решение |
 |----------|---------|
-| curl 404 на install.sh | Репо private — `GITHUB_TOKEN` или `git clone` |
-| Unlock не работает | Запускай только через `rewired` / ACCELA, не plain Steam |
-| Нет Add button | Millennium включён? `rewired health` |
-| API rate limit | `export GITHUB_TOKEN=...` перед install |
+| Unlock не работает | Только `rewired` / ACCELA, не plain Steam |
+| Health в Steam ругался на OST | Обновись до v0.1.7+ |
+| Shelly не находит steam | Установи Steam через Shelly GUI или `shelly install steam` |
 
-Конфиг: `~/.local/share/Rewired/rewired.json`  
-Secrets: `~/.local/share/Steam/millennium/plugins/luatools/backend/data/secrets.local.json`
+Ссылки: [Shelly on GitHub](https://github.com/Seafoam-Labs/Shelly-ALPM) · [CachyOS post-install](https://wiki.cachyos.org/configuration/post_install_setup/)

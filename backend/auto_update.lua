@@ -111,7 +111,7 @@ function auto_update.get_update_status()
         update_available = update_available,
         release_url = info.html_url,
         install_windows = (cfg.install or {}).windows_install or "",
-        install_linux = (cfg.install or {}).linux_install or "",
+        install_linux = (cfg.install or {}).linux_full or (cfg.install or {}).linux_install or "",
     }
 end
 

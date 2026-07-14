@@ -126,13 +126,25 @@ function M.trim(s)
     return (tostring(s or ""):match("^%s*(.-)%s*$"))
 end
 
---- Is Steam currently running? (Windows tasklist probe.)
+function M.is_windows()
+    return m_utils.getenv("OS") == "Windows_NT"
+end
+
+function M.is_linux()
+    return not M.is_windows()
+end
+
+--- Is Steam currently running?
 function M.steam_is_running()
-    local ok, out = pcall(m_utils.exec, 'tasklist /FI "IMAGENAME eq steam.exe" /FO CSV /NH')
-    if ok and out then
-        return tostring(out):lower():find("steam.exe") ~= nil
+    if M.is_windows() then
+        local ok, out = pcall(m_utils.exec, 'tasklist /FI "IMAGENAME eq steam.exe" /FO CSV /NH')
+        if ok and out then
+            return tostring(out):lower():find("steam.exe") ~= nil
+        end
+        return false
     end
-    return false
+    local ok, out = pcall(m_utils.exec, "pgrep -x steam 2>/dev/null")
+    return ok and out and tostring(out):match("%S") ~= nil
 end
 
 --- Trim trailing whitespace only (Python str.rstrip()).

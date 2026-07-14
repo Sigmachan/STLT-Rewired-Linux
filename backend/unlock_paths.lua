@@ -18,17 +18,86 @@ local BACKENDS = {
     steamtools = true,
     lumacore = true,
     millennium = true,
+    slssteam = true,
+    ["slssteam-accela"] = true,
+    accela = true,
 }
+
+local function _home_dir()
+    return m_utils.getenv("HOME") or ""
+end
+
+local function _shared_config_path()
+    local la = m_utils.getenv("LOCALAPPDATA")
+    if la and la ~= "" then
+        return fs.join(la, "Rewired", "rewired.json")
+    end
+    local xdg = m_utils.getenv("XDG_DATA_HOME")
+    if xdg and xdg ~= "" then
+        return fs.join(xdg, "Rewired", "rewired.json")
+    end
+    local home = _home_dir()
+    if home ~= "" then
+        return fs.join(home, ".local", "share", "Rewired", "rewired.json")
+    end
+    return ""
+end
 
 local function _steam_path()
     local p = steam_utils.detect_steam_install_path()
     return (p and p ~= "") and p or ""
 end
 
-local function _shared_config_path()
-    local la = m_utils.getenv("LOCALAPPDATA")
-    if not la or la == "" then return "" end
-    return fs.join(la, "Rewired", "rewired.json")
+function M.is_linux()
+    return m_utils.getenv("OS") ~= "Windows_NT"
+end
+
+function M.detect_slssteam()
+    local shared = M.read_shared_config()
+    local configured = tostring(shared.slssteamDir or shared.slssteam_dir or "")
+    if configured ~= "" and fs.exists(fs.join(configured, "SLSsteam.so")) then
+        return true, configured
+    end
+    local home = _home_dir()
+    local candidates = {}
+    if home ~= "" then
+        table.insert(candidates, fs.join(home, ".local", "share", "SLSsteam"))
+        table.insert(candidates, fs.join(home, "SLSsteam"))
+        table.insert(candidates, fs.join(home, ".var", "app", "com.valvesoftware.Steam", ".local", "share", "SLSsteam"))
+    end
+    table.insert(candidates, "/opt/SLSsteam")
+    for _, dir in ipairs(candidates) do
+        if dir ~= "" and fs.exists(fs.join(dir, "SLSsteam.so")) then
+            return true, dir
+        end
+    end
+    return false, ""
+end
+
+function M.detect_accela()
+    local shared = M.read_shared_config()
+    local configured = tostring(shared.accelaDir or shared.accela_dir or "")
+    if configured ~= "" and fs.is_directory(configured) then
+        return true, configured
+    end
+    local home = _home_dir()
+    if home == "" then return false, "" end
+    for _, dir in ipairs({
+        fs.join(home, ".local", "share", "ACCELA"),
+        fs.join(home, "accela"),
+    }) do
+        if fs.is_directory(dir) then return true, dir end
+    end
+    return false, ""
+end
+
+function M.steam_has_ld_audit(steam)
+    steam = steam or _steam_path()
+    if steam == "" then return false end
+    local steam_sh = fs.join(steam, "steam.sh")
+    if not fs.exists(steam_sh) then return false end
+    local text = m_utils.read_file(steam_sh) or ""
+    return text:find("LD_AUDIT") ~= nil and text:find("SLSsteam") ~= nil
 end
 
 function M.read_shared_config()
@@ -60,8 +129,8 @@ function M.write_shared_config(partial)
     local current = M.read_shared_config()
     for k, v in pairs(partial) do current[k] = v end
     local path = _shared_config_path()
-    if path == "" then return false, "LOCALAPPDATA not set" end
-    local dir = fs.join(m_utils.getenv("LOCALAPPDATA") or "", "Rewired")
+    if path == "" then return false, "shared config path not found" end
+    local dir = path:match("^(.*)[/\\][^/\\]+$") or path
     if not fs.exists(dir) then pcall(fs.create_directories, dir) end
     local ok = pcall(m_utils.write_file, path, cjson.encode(current))
     if ok then SHARED_CONFIG = current end
@@ -114,9 +183,6 @@ function M.resolve_backend()
     local pref = tostring(shared.unlockBackend or shared.unlock_backend or _read_plugin_unlock_backend() or "auto"):lower()
     if not BACKENDS[pref] then pref = "auto" end
 
-    local steam = tostring(shared.steamPath or shared.steam_path or ""):gsub("/", "\\")
-    if steam == "" then steam = _steam_path() end
-
     if pref == "opensteamtool" then
         RESOLVED_BACKEND = "opensteamtool"
         return RESOLVED_BACKEND
@@ -133,8 +199,35 @@ function M.resolve_backend()
         RESOLVED_BACKEND = "millennium"
         return RESOLVED_BACKEND
     end
+    if pref == "slssteam" or pref == "slssteam-accela" or pref == "accela" then
+        RESOLVED_BACKEND = "slssteam"
+        return RESOLVED_BACKEND
+    end
 
-    -- auto: prefer open source stack, then SteamTools/LumaCore compatibility
+    local steam = tostring(shared.steamPath or shared.steam_path or "")
+    if M.is_linux() then
+        steam = steam:gsub("\\", "/")
+    else
+        steam = steam:gsub("/", "\\")
+    end
+    if steam == "" then steam = _steam_path() end
+
+    if M.is_linux() then
+        local sls_ok = M.detect_slssteam()
+        if sls_ok or M.detect_accela() or M.steam_has_ld_audit(steam) then
+            RESOLVED_BACKEND = "slssteam"
+        elseif M.detect_steamtools(steam) then
+            RESOLVED_BACKEND = "steamtools"
+        else
+            RESOLVED_BACKEND = "none"
+        end
+        return RESOLVED_BACKEND
+    end
+
+    steam = tostring(shared.steamPath or shared.steam_path or ""):gsub("/", "\\")
+    if steam == "" then steam = _steam_path() end
+
+    -- auto (Windows): prefer open source stack, then SteamTools/LumaCore
     if M.detect_opensteamtool(steam) then
         RESOLVED_BACKEND = "opensteamtool"
     elseif M.detect_lumacore(steam) then
@@ -178,6 +271,8 @@ end
 
 function M.get_unlock_status()
     local steam = _steam_path()
+    local sls_ok, sls_dir = M.detect_slssteam()
+    local acc_ok, acc_dir = M.detect_accela()
     return {
         steamPath = steam,
         sharedConfigPath = _shared_config_path(),
@@ -187,6 +282,11 @@ function M.get_unlock_status()
         openSteamTool = M.detect_opensteamtool(steam),
         steamTools = M.detect_steamtools(steam),
         lumaCore = M.detect_lumacore(steam),
+        slssteam = sls_ok,
+        slssteamDir = sls_dir,
+        accela = acc_ok,
+        accelaDir = acc_dir,
+        ldAuditPatched = M.steam_has_ld_audit(steam),
     }
 end
 

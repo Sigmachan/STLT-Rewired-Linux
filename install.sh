@@ -45,6 +45,17 @@ banner() {
 EOF
 }
 
+install_system_deps() {
+  if [[ "${SKIP_DEPS:-0}" == "1" ]]; then
+    return 0
+  fi
+  if [[ -f "$REPO_ROOT/scripts/install-deps.sh" ]]; then
+    bash "$REPO_ROOT/scripts/install-deps.sh"
+  else
+    curl -fsSL "$FE_RAW/scripts/install-deps.sh" | bash
+  fi
+}
+
 install_unlock_stack() {
   if [[ "${SKIP_UNLOCK:-0}" == "1" ]]; then
     warn "Skipping unlock stack (SKIP_UNLOCK=1)."
@@ -137,6 +148,7 @@ main() {
   info "Detected distro: $(detect_distro_id)"
   echo
 
+  install_system_deps
   install_unlock_stack
   install_plugin_stack
 
